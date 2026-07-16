@@ -1,0 +1,119 @@
+/* Author: Nadja Müller */
+/* Image Slider Styles */
+
+.imageSlider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.slidesContainer {
+    display: flex;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+}
+
+.slide {
+    position: relative;
+    min-width: 100%;
+    height: 100%;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Arrow Buttons */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    width: 16px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    padding: 0;
+}
+
+.arrow:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.arrowLeft {
+    left: 16px;
+}
+
+.arrowRight {
+    right: 16px;
+}
+
+/* SVG innerhalb der Arrow Buttons */
+.arrow img {
+    filter: brightness(0) invert(1); /* Falls deine SVGs nicht weiß sind */
+}
+
+/* Indicator Dots */
+.indicators {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.indicator:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
+}
+
+.activeIndicator {
+    background-color: white;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .arrowLeft {
+        left: 8px;
+    }
+
+    .arrowRight {
+        right: 8px;
+    }
+
+    .indicators {
+        bottom: 12px;
+    }
+}

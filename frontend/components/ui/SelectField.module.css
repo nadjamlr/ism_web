@@ -1,0 +1,79 @@
+.selectField {
+    position: relative;
+    width: 100%;
+    padding: 1.2rem 0 0.6rem;
+    border-bottom: 1px solid var(--color-secondary-100);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.selectField.focused {
+    border-bottom-color: var(--color-primary-red);
+}
+
+.selectField.hasError {
+    border-bottom-color: #c0392b;
+}
+
+.label {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-secondary-150);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.labelActive {
+    top: 0.2rem;
+    transform: translateY(0);
+    font-size: 0.75rem;
+    color: var(--color-primary-red);
+}
+
+.labelError {
+    color: #c0392b;
+}
+
+.select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--color-primary-black);
+    font-family: inherit;
+    padding: 0;
+    line-height: 1.4;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.placeholder {
+    color: transparent;
+}
+
+.selectField::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid var(--color-secondary-150);
+    pointer-events: none;
+}
+
+.errorMessage {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    color: #c0392b;
+}

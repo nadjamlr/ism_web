@@ -1,0 +1,25 @@
+.leftServices {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.serviceLine {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+}
+
+.line {
+    background-color: var(--color-primary-red);
+    height: 2px;
+    width: 40px;
+    border-radius: 2px;
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

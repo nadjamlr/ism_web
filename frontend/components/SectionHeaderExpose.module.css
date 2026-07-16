@@ -1,0 +1,118 @@
+/* Author: Nadja Müller */
+/* Header Navigation Styles */
+
+.sectionFrame {
+    display: flex;
+    background-color: var(--color-primary-white);
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.headerExpose {
+    display: flex;
+    height: 90vh;
+    width: 100%;
+    overflow-x: clip;
+    align-items: end;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+.textbox {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 6rem;
+    padding-bottom: 6rem;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+    margin-right: -100px;
+    width: 40%;
+}
+
+.detailBox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detailRow {
+    display: flex;
+    flex-direction: row;
+}
+
+.detailHeading {
+    width: 40%;
+}
+
+.iconLinks {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 75%;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.imageWrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.headerImage {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 0.2s ease;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .textbox {
+        padding-left: 4rem;
+        padding-top: 4rem;
+        padding-right: 4rem;
+    }
+
+    .imageWrapper {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .textbox {
+        padding-left: 2rem;
+        padding-top: 3rem;
+        padding-right: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .textbox {
+        padding-left: 1rem;
+        padding-top: 2rem;
+        padding-right: 1rem;
+    }
+}
+

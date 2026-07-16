@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  
+  /* Primary Colors */
+  --color-primary-white: #ffffff; /*white*/
+  --color-primary-black: #171717; /*black*/ 
+  --color-primary-red: #810B2E;       /*red*/
+  --color-primary-gold: #F2EAD9;  /*Gold*/
+  
+  /* Secondary Colors */
+  --color-secondary-50: #F4F4F4; /*#EBEBEB*/
+  --color-secondary-100: #CFCFCF; 
+  --color-secondary-150: #6A6A6A;
+  --color-secondary-200: #383838;
+}
+
+@theme inline {
+  --color-background: var(--color-primary-black);
+  --color-foreground: var(--color-primary-white);
+  --font-inter: var(--font-inter);
+  --font-redhat: var(--font-redhat);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter) ;
+}
+
+/*Font Sizes */
+
+h1 {
+  font-size: 8rem;
+  height: 8rem;
+  font-family: var(--font-redhat);
+}
+
+h2 {
+  font-size: 5rem;
+  color: var(--color-primary-red);
+  text-transform: capitalize;
+  font-weight: 500;
+  height: 6rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-redhat);
+}
+
+h4 {
+  font-size: 0.8rem;
+  font-weight: 450;
+  font-family: var(--font-redhat);
+  letter-spacing: 0.04em;
+}
+
+/* Nav Heading */
+h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary-red);
+  letter-spacing: 0.02em;
+  font-family: var(--font-redhat);
+}
+
+p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-family: var(--font-redhat);
+  letter-spacing: 0.02em;
+
+}
+
+span {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  letter-spacing: 0.02em;
+  font-family: var(--font-redhat);
+}
+
+section {
+  width: 100%;
+  height: auto;
+}
+
+.sectionFrame {
+    display: flex;
+    background-color: var(--color-primary-white);
+    padding: 1rem;
+}

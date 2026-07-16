@@ -1,0 +1,60 @@
+/* Author: Nadja Müller */
+/* Dropdown Nav Styles */
+
+.dropdown {
+    position: relative;
+    width: 10rem;
+    max-width: 164px;
+}
+
+.heading {
+    color: var(--color-primary-red);
+    padding: 0.75rem 1rem;
+    text-align: center;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.heading:hover {
+    color: var(--color-primary-red);
+}
+
+.menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    color: var(--color-primary-red);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    z-index: 100;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menuItem {
+    width: 100%;
+    list-style: none;
+}
+
+.menuItem a {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-primary-red);
+    transition: background-color 0.2s ease;
+}
+
+.menuItem a:hover {
+    background-color: var(--color-primary-gold);
+}

@@ -1,0 +1,53 @@
+/* Author: Nadja Müller */
+/* Header Nav Styles */
+
+.sectionText {
+    display: flex;
+    flex-direction: row;
+    gap: 6rem;
+    align-items: center;
+    padding: 10rem;
+    min-height: 110vh;
+    margin-top: 4rem;
+}
+
+.contentLeft {
+    display: flex;
+    align-items: center;
+    width: 50%;
+}
+
+.image {
+    margin-top: -200px;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.textRight {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 50%;
+}
+
+.paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-left: 6rem;
+    width: 26rem;
+    align-items: left;
+}
+
+.paragraph2 {
+    font-weight: 600;
+    font-size: 120%;
+    color: var(--color-primary-red);
+}
+
+.buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    width: 50%;
+}

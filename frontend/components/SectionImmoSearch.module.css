@@ -1,0 +1,103 @@
+.sectionFrame {
+    display: flex;
+    background-color: var(--color-primary-white);
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.sectionImmoSearch {
+    padding: 6rem 0rem 6rem 6rem;
+    background-color: var(--color-secondary-50);
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    border-radius: 40px;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.immoSearchContent {
+    display: flex;
+    flex-direction: row;
+    gap: 8rem;
+}
+
+.contentLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+    width: 50%;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px dashed var(--color-secondary-100);
+}
+
+.resultCount {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--color-primary-red);
+    font-weight: 500;
+}
+
+.immobilien {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    gap: 1rem;
+    flex-direction: column;
+    display: flex;
+    width: 100%;
+}
+
+.immobilien::-webkit-scrollbar {
+    width: 6px;
+}
+
+.immobilien::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.immobilien::-webkit-scrollbar-thumb {
+    background: var(--color-primary-red);
+    border-radius: 3px;
+}
+
+.mapRight {
+    position: sticky;
+    width: 50%;
+    top: 2rem;
+    height: fit-content;
+    max-height: calc(100vh - 250px);
+}
+
+.noResults {
+    padding: 2rem;
+    text-align: center;
+    background: white;
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .immoSearchContent {
+        grid-template-columns: 1fr;
+    }
+    
+    .mapRight {
+        position: relative;
+        top: 0;
+        height: 400px;
+    }
+}

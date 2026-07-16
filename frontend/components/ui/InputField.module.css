@@ -1,0 +1,86 @@
+.inputField {
+    position: relative;
+    width: 100%;
+    padding: 1.2rem 0 0.6rem;
+    border-bottom: 1px solid var(--color-secondary-100);
+    cursor: text;
+    transition: border-color 0.3s ease;
+}
+
+.inputField.focused {
+    border-bottom-color: var(--color-primary-red);
+}
+
+.inputField.hasError {
+    border-bottom-color: #c0392b;
+}
+
+.label {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: var(--color-secondary-150);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.labelActive {
+    top: 0.2rem;
+    transform: translateY(0);
+    font-size: 0.75rem;
+    color: var(--color-primary-red);
+}
+
+.labelError {
+    color: #c0392b;
+}
+
+.input {
+    position: relative;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 1rem;
+    color: var(--color-primary-black);
+    font-family: inherit;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 5rem;
+}
+
+.hideCaret {
+    caret-color: transparent;
+}
+
+.cursor {
+    position: absolute;
+    left: 0;
+    bottom: 0.6rem;
+    width: 2px;
+    height: 1.2rem;
+    background-color: var(--color-primary-red);
+    animation: blink 1s step-end infinite;
+}
+
+.errorMessage {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.75rem;
+    color: #c0392b;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}

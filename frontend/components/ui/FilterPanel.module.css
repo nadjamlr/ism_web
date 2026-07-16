@@ -1,0 +1,134 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--color-primary-red);
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+}
+
+.filterGroup {
+    margin-bottom: 2rem;
+}
+
+.filterGroup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-text-primary);
+}
+
+.rangeContainer {
+    position: relative;
+    height: 40px;
+}
+
+.rangeInput {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+    appearance: none;
+    background: transparent;
+}
+
+.rangeInput::-webkit-slider-thumb {
+    pointer-events: all;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary-red);
+    cursor: pointer;
+    appearance: none;
+}
+
+.rangeInput::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--color-secondary-100);
+    border-radius: 2px;
+}
+
+.rangeLabels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.buttonGroup {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.roomButton {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--color-secondary-100);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.roomButton:hover {
+    border-color: var(--color-primary-red);
+}
+
+.roomButton.active {
+    background: var(--color-primary-red);
+    color: white;
+    border-color: var(--color-primary-red);
+}
+
+.applyButton {
+    width: 100%;
+    padding: 1rem;
+    background: var(--color-primary-red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.applyButton:hover {
+    background: #6a0922;
+}

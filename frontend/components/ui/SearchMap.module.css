@@ -1,0 +1,88 @@
+.mapContainer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    z-index: 1;
+}
+
+.mapPlaceholder {
+    width: 100%;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-secondary-50);
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+}
+
+/* Popup Styles */
+.popup {
+    min-width: 200px;
+    font-family: var(--font-inter);
+}
+
+.popupImage {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.popup h4 {
+    margin: 0.5rem 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary-red);
+}
+
+.popupLocation {
+    margin: 0.25rem 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.popupDetails {
+    margin: 0.25rem 0 0.75rem 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.popupButton {
+    width: 100%;
+    padding: 0.5rem;
+    background: white;
+    border: 1px solid var(--color-primary-red);
+    color: var(--color-primary-red);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.popupButton:hover {
+    background: var(--color-primary-red);
+    color: white;
+}
+
+/* Fix für Leaflet Popup */
+:global(.leaflet-popup-content-wrapper) {
+    border-radius: 8px;
+    padding: 0;
+}
+
+:global(.leaflet-popup-content) {
+    margin: 1rem;
+}

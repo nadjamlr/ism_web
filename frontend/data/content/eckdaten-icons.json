@@ -1,0 +1,52 @@
+{
+    "EckdatenIcons": [
+        {
+            "title": "size",
+            "icon": "/icons/qm-card-icon.svg"
+        },
+        {
+            "title": "floor",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "flooramount",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "rooms",
+            "icon": "/icons/beds-card-icon.svg"
+        },
+        {
+            "title": "bedrooms",
+            "icon": "/icons/beds-card-icon.svg"
+        },
+        {
+            "title": "bathrooms",
+            "icon": "/icons/baths-card-icon.svg"
+        },
+        {
+            "title": "outdoor",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "parking",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "energyclass",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "moveindate",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "year",
+            "icon": "/icons/location-card-icon.svg"
+        },
+        {
+            "title": "energyconsumption",
+            "icon": "/icons/location-card-icon.svg"
+        }
+    ]
+}

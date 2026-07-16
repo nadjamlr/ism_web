@@ -1,0 +1,30 @@
+{
+    "employees": [
+        {
+        "id": "emp-001",
+        "firstName": "Sebastian",
+        "lastName": "Müller",
+        "position": "Geschäftsführer",
+        "contact": {
+            "email": "info@ism-mueller.de",
+            "phone": "+49 171 2828 019"
+        },
+        "image": "/teampics/sebastian-mueller.jpg"
+        },
+        {
+        "id": "emp-002",
+        "firstName": "Kerstin",
+        "lastName": "Möstl",
+        "position": "Senior ",
+        "department": {
+            "id": "dep-engineering",
+            "name": "Engineering"
+        },
+        "contact": {
+            "email": "info@ism-mueller.de",
+            "phone": "+49 171 2828 009"
+        },
+        "image": ""
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+/* Author: Nadja Müller */
+
+.sectionFrame {
+    display: flex;
+    background-color: var(--color-primary-white);
+    padding: 0 1rem;
+    width: 100%;
+}
+
+.sectionFormLinks {
+    display: flex;
+    flex-direction: row;
+    gap: 4rem;
+    padding: 10rem 8rem;
+    width: 100%;
+    background-color: var(--color-secondary-50);
+    border-radius: 40px;
+    align-items: center;
+}
+
+.textLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+}
+
+.heading {
+    height: auto;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2.5rem;
+    background-color: var(--color-primary-white);
+    border-radius: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cardTitle {
+    text-transform: none;
+    color: var(--color-primary-red);
+}
+
+.cardDescription {
+    color: var(--color-secondary-150);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .sectionFormLinks {
+        padding: 6rem 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .sectionFormLinks {
+        flex-direction: column;
+        padding: 4rem 2rem;
+    }
+}

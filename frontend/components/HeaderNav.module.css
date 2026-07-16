@@ -1,0 +1,67 @@
+/* Author: Nadja Müller */
+/* Header Navigation Styles */
+
+.headernav {
+    margin: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    max-width: 100vw;
+    align-items: center;
+}
+
+.navContainer {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.navList {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.logo {
+    position: relative;
+    display: block;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+.dropdowns {
+    position: relative;
+    display: flex;
+    gap: 0;
+    z-index: 1;
+}
+
+.dropdowns > div {
+    position: relative;
+    z-index: 1;
+}
+
+.activeIndicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border: 2px solid currentColor;
+    background-color: transparent;
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 2;
+}

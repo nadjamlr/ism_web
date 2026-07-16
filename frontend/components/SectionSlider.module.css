@@ -1,0 +1,185 @@
+/* Author: Nadja Müller */
+
+.sectionSlider {
+    width: 100%;
+    border-radius: 40px;
+    padding: 4rem;
+    overflow: hidden;
+    background-color: var(--color-secondary-50);
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.headerContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: left;
+    width: 30%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.title {
+    height: auto;
+    line-height: 6rem;
+}
+
+.arrowControls {
+    display: flex;
+    gap: 2rem;
+}
+
+.arrow {
+    border: none;
+    width: 32px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    background: transparent;
+}
+
+.arrow:hover:not(:disabled) {
+    transform: scale(1.1);
+}
+
+.arrow:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.sliderDiv {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.sliderWrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.gradientLeft,
+.gradientRight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.gradientLeft {
+    left: 0;
+    background: linear-gradient(to right, var(--color-secondary-50), transparent);
+}
+
+.gradientRight {
+    right: 0;
+    background: linear-gradient(to left, var(--color-secondary-50), transparent);
+}
+
+.slider {
+    display: flex;
+    gap: 2rem;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    cursor: grab;
+    user-select: none;
+    padding: 1rem;
+    width: 100%;
+}
+
+.slider::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.slider.dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+}
+
+.card {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: calc(50% - 1rem);
+    transition: flex 0.6s ease, min-width 0.6s ease;
+}
+
+.card.cardExpanded {
+    flex: 0 0 calc(45% - 1rem);
+    min-width: calc(45% - 1rem);
+}
+
+/* Indicator Dots */
+.indicators {
+    display: flex;
+    width: 100%;
+    justify-content: left;
+    gap: 8px;
+    padding-top: 1rem;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.indicator:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+    transform: scale(1.2);
+}
+
+.activeIndicator {
+    background-color: rgba(0, 0, 0, 0.8);
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .card {
+        flex: 0 0 calc(50% - 1rem);
+        min-width: calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 768px) {
+    .sectionSlider {
+        padding: 2rem;
+    }
+
+    .card {
+        flex: 0 0 100%;
+        min-width: 100%;
+    }
+
+    .arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+}

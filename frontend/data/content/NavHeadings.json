@@ -1,0 +1,26 @@
+{
+    "immobilien": {
+        "heading": "Immobilien",
+        "subheadings": [
+            { "label": "Mietimmobilien", "link": "/immobilien/miete" },
+            { "label": "Kaufimmobilien", "link": "/immobilien/kauf" },
+            { "label": "Gewerbeimmobilien", "link": "/immobilien/gewerbe" }
+        ]
+    },
+    "service": {
+        "heading": "Service",
+        "subheadings": [
+            { "label": "Verkauf", "link": "/service/verkauf" },
+            { "label": "Kauf", "link": "/service/kauf" },
+            { "label": "Vermietung", "link": "/service/vermietung" }
+        ]
+    },
+    "mueller": {
+        "heading": "Müller",
+        "subheadings": [
+            { "label": "Über uns", "link": "/mueller/ueber-uns" },
+            { "label": "Karriere", "link": "/mueller/karriere" },
+            { "label": "Kontakt", "link": "/mueller/kontakt" }
+        ]
+    }
+}

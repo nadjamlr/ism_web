@@ -1,0 +1,139 @@
+/* Author: Nadja Müller */
+/* Header Nav Styles */
+
+.footer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 4rem 6rem;
+    gap: 1rem;
+    margin-top: 6rem;
+}
+
+.top {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.divider {
+    border-top: 1.5px solid #ccc;
+    margin: 1rem 0;
+}
+
+.bottom {
+    display: flex;
+    font-size: 1.2rem;
+    justify-content: space-between;
+}
+
+.logobox {
+    display: flex;
+    flex-direction: row;
+    align-items: top;
+}
+
+.logo {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imageContainer {
+    display: flex;
+    height: 140px;
+    width: 140px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.profileimg {
+    object-fit: cover;
+    object-position: center;
+}
+
+.companyname {
+    display: flex;
+    flex-direction: column;
+}
+
+.companyline1 {
+    font-size: 1.8rem;
+    height: 2.2rem;
+    text-transform: lowercase;
+}
+
+.companyline2 {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+.navColumns {
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+    gap: 4rem;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: auto;
+}
+
+.contactbox {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+}
+
+.contactDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+}
+
+.detail {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.socialLinks {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.socialicon {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.bottomLinks {
+    gap: 1rem;
+    display: flex;
+    flex-direction: row;
+}
+
+.contactName {
+    color: var(--color-primary-red);
+}
