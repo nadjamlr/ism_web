@@ -24,7 +24,7 @@ export default function BewertungPage() {
 
       <SectionText
         heading="Noch Fragen?"
-        paragraph1="Lorem ipsum"
+        paragraph1="Haben Sie weitere Fragen zur Immobilienbewertung oder wünschen Sie eine persönliche Erstberatung? Dann kontaktieren Sie uns gerne über das Kontaktformular, per E-Mail oder telefonisch."
         buttonText1="Mail"
         buttonLink1="mailto:info@ism-mueller.de"
         buttonText2="Telefon"

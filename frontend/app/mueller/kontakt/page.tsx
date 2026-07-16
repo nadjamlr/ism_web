@@ -26,7 +26,7 @@ export default function KontaktPage() {
 
       <SectionText
         heading="Kontakt"
-        paragraph1=""
+        paragraph1="Füllen Sie gerne das Kontaktformular aus, um weitere Informationen zu unseren Services zu erhalten oder einen Beratungstermin zu vereinbaren."
         contentLeft={<ContactForm />}
       />
       

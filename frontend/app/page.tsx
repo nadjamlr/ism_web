@@ -27,7 +27,7 @@ export default function Home() {
 
       <SectionText
         heading="Unser Service"
-        paragraph1="Als Ihr zuverlässiger Partner im Immobilienverkauf bieten wir Ihnen einen umfassenden Service. Wir übernehmen die Aufnahme Ihrer Wohnung, kümmern uns um die Einholung aller erforderlichen Unterlagen und erstellen eine präzise Verkaufspreisberechnung. Ein professionelles, ansprechendes Exposé wird von uns erstellt, um Ihre Immobilie bestmöglich zu präsentieren."
+        paragraph1="Als Ihr zuverlässiger Partner im Immobilienverkauf bieten wir Ihnen einen umfassenden Service. Wir übernehmen die Aufnahme Ihrer Wohnung, kümmern uns um die Einholung aller erforderlichen Unterlagen und erstellen eine präzise Verkaufspreisberechnung. Ein professionelles, ansprechendes Exposé wird von uns erstellt, um Ihre Immobilie bestmöglich für den Verkauf oder die Vermietung zu präsentieren."
         contentLeft={<LeftServices services={["Vermietung", "Verkauf", "Verwaltung", "Bewertung", "Beratung"]} />}
         buttonText1="Kontakt"
         buttonLink1="/mueller/kontakt"
@@ -46,7 +46,7 @@ export default function Home() {
 
       <SectionText
         heading="Über uns"
-        paragraph1="Lorem ipsum dolor sit amet consectetur. Est scelerisque lorem posuere lorem. Massa quis odio dui faucibus tincidunt id adipiscing. Phasellus orci lectus pretium est vulputate. Neque nisi leo consectetur nisl blandit ullamcorper."
+        paragraph1="Als professionelles Familienunternehmen steht Immoservice Müller seit über 25 Jahren für persönliche Betreuung, Vertrauen und fundierte Marktkenntnis in und um München. Wir begleiten unsere Kundinnen und Kunden zuverlässig bei der Vermietung, dem Verkauf und dem Kauf von Immobilien. Dabei legen wir großen Wert auf individuelle Beratung und eine transparente Abwicklung. Durch unsere regionale Verwurzelung, langjährige Erfahrung und unser persönliches Engagement sorgen wir dafür, dass Ihre Immobilie in den besten Händen ist."
         contentIsImage={true}
         imgPath={Teamimage}
         buttonText1="Mehr"
@@ -61,8 +61,7 @@ export default function Home() {
 
       <SectionText
         heading="Kontakt"
-        paragraph1="Füllen Sie problemlos das Formular aus, um weitere Details zur Immobilie zu erhalten.
-Oder kontaktieren Sie einfach unser Team direkt, um einen Besichtigungstermin zu vereinbaren."
+        paragraph1="Haben Sie Fragen zu einer Immobilie, möchten Ihre Immobilie vermieten oder verkaufen oder interessieren Sie sich für ein Angebot? Wir sind gerne für Sie da. Nutzen Sie einfach das Kontaktformular, und wir melden uns schnellstmöglich persönlich bei Ihnen. Wir freuen uns auf Ihre Nachricht."
         paragraph2="Kontakt"
         buttonText1="Mail"
         buttonLink1="mailto:info@immoservice-mueller.de"

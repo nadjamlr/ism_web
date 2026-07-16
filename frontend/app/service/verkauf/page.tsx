@@ -27,8 +27,8 @@ export default function VerkaufPage() {
       />
 
       <SectionText
-        heading="Heading"
-        paragraph1="Du brauchst Hilfe bei dem Verkauf deiner Immobilie? Dann bist du hier genau richtig. Lorem ipsum"
+        heading="Service"
+        paragraph1="Bei Immoservice Müller unterstützen wir Sie umfassend und persönlich beim Verkauf Ihrer Immobilie – vom ersten Beratungsgespräch bis zum erfolgreichen Abschluss. Unser Ziel ist es, den Verkauf für Sie effizient, transparent und marktgerecht zu gestalten."
       />
 
       <SectionGridofThree

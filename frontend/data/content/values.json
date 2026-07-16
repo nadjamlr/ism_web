@@ -2,18 +2,18 @@
     "Values": [
         {
             "icon": "",
-            "title": "Verlässlichkeit",
-            "description": "Nachhaltigkeit bedeutet für uns nicht nur umweltbewusstes Handeln, sondern auch den Aufbau langfristiger und vertrauensvoller Kundenbeziehungen – heute und in der Zukunft."
+            "title": "Vertrauen",
+            "description": "Ihre Immobilie ist Vertrauenssache. Wir begleiten unsere Kundinnen und Kunden ehrlich, transparent und zuverlässig vom ersten Gespräch bis zum erfolgreichen Abschluss."
+        },
+        {
+            "icon": "",
+            "title": "Persönliche Betreuung",
+            "description": "Als Familienunternehmen nehmen wir uns bewusst Zeit für Ihre individuellen Wünsche und begleiten Sie mit persönlicher Beratung statt anonymer Abwicklung. Dank kurzer Wege und direkter Ansprechpartner stehen wir Ihnen jederzeit verlässlich und persönlich zur Seite."
         },
         {
             "icon": "",
             "title": "Expertise",
-            "description": "Unser Team bringt fundierte Expertise und umfassendes Know-how in allen Bereichen der Immobilienwirtschaft mit – von der Bewertung über die Vermittlung bis zur Verwaltung."
-        },
-        {
-            "icon": "",
-            "title": "Effizienz",
-            "description": "Wir reagieren schnell und zuverlässig auf Ihre Anfragen, verkürzen Entscheidungs-prozesse und sorgen dafür, dass Ihre Anliegen zügig und präzise bearbeitet werden – ohne dabei die Qualität aus den Augen zu verlieren."
+            "description": "Mit unserer langjährigen Erfahrung in und um München sowie fundierten Marktkenntnissen bieten wir eine professionelle und realistische Beratung."
         }
     ]
 }

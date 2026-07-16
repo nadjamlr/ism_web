@@ -39,7 +39,7 @@ export default function AboutPage() {
 
       <SectionText
         heading="Geschichte"
-        paragraph1="Seit der Gründung unseres Unternehmens durch Frau Kerstin Möstl im Jahr 2004 blicken wir auf eine langjährige Erfolgsgeschichte zurück. Frau Möstl, die bereits seit 1999 in der Immobilienbranche tätig ist, hat sich durch ihre Expertise und ihre Leidenschaft für Immobilien einen Namen gemacht. Als Seniorchefin wird sie auch weiterhin mit ihrem fundierten Wissen und ihrer langjährigen Erfahrung aktiv an der Seite unseres Teams stehen, um Ihnen mit Rat und Tat zur Seite zu stehen."
+        paragraph1="Seit über 25 Jahren steht Immoservice Müller für Kompetenz, Vertrauen und persönliche Betreuung im Immobilienbereich. Das professionelle Familienunternehmen wurde von Kerstin Möstl gegründet, die bereits seit 1999 erfolgreich in der Immobilienbranche tätig ist. Mit der Unternehmensgründung im Jahr 2004 legte sie den Grundstein für ein regional stark vernetztes Unternehmen mit fundierter Marktkenntnis in und um München. Nach einer Ausbildung außerhalb des Familienunternehmens trat Sohn Sebastian Müller im Jahr 2021 in das Unternehmen ein. Im Jahr 2025 übernahm er die Geschäftsführung. Als langjähriges Mitglied des Familienunternehmens kennt er sowohl den regionalen Immobilienmarkt als auch die Werte und die Philosophie des Hauses genau. Kerstin Möstl bleibt dem Unternehmen weiterhin als Seniorchefin erhalten und bringt ihre langjährige Erfahrung sowie ihr fundiertes Fachwissen weiterhin aktiv in die tägliche Arbeit ein."
         contentIsImage={true}
         imgPath={HistoryImage}
       />
@@ -61,8 +61,7 @@ export default function AboutPage() {
       
       <SectionText
         heading="Kontakt"
-        paragraph1="Füllen Sie problemlos das Formular aus, um weitere Details zur Immobilie zu erhalten.
-Oder kontaktieren Sie einfach unser Team direkt, um einen Besichtigungstermin zu vereinbaren."
+        paragraph1="Füllen Sie gerne das Kontaktformular aus, um weitere Informationen zu unseren Services zu erhalten oder einen Beratungstermin zu vereinbaren."
         paragraph2="Kontakt"
         buttonText1="Mail"
         buttonText2="Anrufen"

@@ -4,7 +4,7 @@
 'use client'
 
 // Imports
-import { useRef, useEffect } from 'react'
+import { Fragment, useRef, useEffect } from 'react'
 import styles from './SectionNumbers.module.css'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -57,9 +57,9 @@ export default function SectionNumbers() {
         <div className={styles.sectionNumbers} ref={sectionRef}>
 
             {numbers.map((item, index) => (
-                <>
-                    {index > 0 && <div className={styles.divider} key={`d-${index}`} />}
-                    <div className={styles.sectionNumber} key={index}>
+                <Fragment key={index}>
+                    {index > 0 && <div className={styles.divider} />}
+                    <div className={styles.sectionNumber}>
                         <h1
                             className={styles.Number}
                             ref={(el) => { if (el) numberRefs.current[index] = el }}
@@ -68,7 +68,7 @@ export default function SectionNumbers() {
                         </h1>
                         <h3 className={styles.NumberHeading}>{item.label}</h3>
                     </div>
-                </>
+                </Fragment>
             ))}
 
         </div>

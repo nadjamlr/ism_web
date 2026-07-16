@@ -14,7 +14,7 @@ export default function ImmobilienKaufPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="kauf"
+        line1="KAUF"
         line2="immobilien" 
         img={HeaderImage}
       />
@@ -25,8 +25,7 @@ export default function ImmobilienKaufPage() {
 
       <SectionText
         heading="anfragen"
-        paragraph1="Füllen Sie problemlos das Formular aus, um weitere Details zur Immobilie zu erhalten.
-Oder kontaktieren Sie einfach unser Team direkt, um einen Besichtigungstermin zu vereinbaren."
+        paragraph1="Haben Sie Interesse an einer unserer Immobilien? Nutzen Sie einfach das Kontaktformular, und wir melden uns schnellstmöglich persönlich bei Ihnen. Wir freuen uns auf Ihre Nachricht."
         paragraph2="Kontakt"
         buttonText1="Mail"
         buttonText2="Anrufen"

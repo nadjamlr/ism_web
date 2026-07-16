@@ -1,0 +1,19 @@
+{
+    "TeamValues": [
+        {
+            "icon": "",
+            "title": "Expertise",
+            "description": "Langjährige Erfahrung, fundiertes Wissen und gute Kontakte, z. B. zu Hausverwaltungen"
+        },
+        {
+            "icon": "",
+            "title": "Team",
+            "description": "Zusammenarbeit, Unterstützung und gemeinsamer Erfolg"
+        },
+        {
+            "icon": "",
+            "title": "Persönliche Beratung",
+            "description": "Individuelle Betreuung von Kunden und Kollegen, offen und auf Augenhöhe"
+        }
+    ]
+}

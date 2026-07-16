@@ -22,7 +22,11 @@ export default function VerkaufPage() {
 
       <SectionText 
         heading="unser service"
-        paragraph1="Wir helfen Ihnen, ihre Traumimmobilie zu finden. Von der richtigen Auswahl über die Besichtigung bis zu einer sorgfältigen Kaufabwicklung kümmern wir uns um den kompletten Service."
+        paragraph1="Besichtigungen & Objektberatung: Wir organisieren Besichtigungstermine und beraten Sie vor Ort in den Immobilien in Bezug auf Ihre Wünsche und Vorstellungen. 
+Verhandlungsunterstützung: Wir begleiten Sie bei Preisverhandlungen und helfen dabei, faire Konditionen für Käufer und Verkäufer zu erzielen.
+Vorbereitung von Kaufverträgen: Wir besorgen alle notwendigen Unterlagen und bereiten die Kaufverträge vor, sodass alle rechtlichen Schritte professionell und korrekt abgewickelt werden.
+Abnahme und Übergabe der Immobilie: Wir begleiten Sie zuverlässig bei der Abnahme und Übergabe. Dabei prüfen wir alle Details und klären offene Fragen, damit Sie Ihre Immobilie in einwandfreiem Zustand erhalten.
+Persönlicher Ansprechpartner: Von der ersten Anfrage bis zur Schlüsselübergabe stehen wir Ihnen als feste Ansprechpartner persönlich und zuverlässig zur Seite."
         buttonText1="Finde deine Traumimmobilie"
       />
 
