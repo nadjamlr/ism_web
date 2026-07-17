@@ -43,7 +43,7 @@ export default function SearchMap({ immobilien, onMarkerClick, selectedId }: Sea
         // Leaflet Icon Fix
         if (typeof window !== 'undefined') {
             import('leaflet').then((L) => {
-                delete (L.Icon.Default.prototype as any)._getIconUrl
+                delete (L.Icon.Default.prototype as { _getIconUrl?: string })._getIconUrl
                 L.Icon.Default.mergeOptions({
                     iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
                     iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',

@@ -12,8 +12,8 @@ export default function CardInMap({ immobilie }: CardInMapProps) {
     return (
         <div className={styles.mapImmobilie}>
             <div className={styles.imageContainer}>
-                <Image 
-                    src={immobilie.titlePicture?.urls?.url || '/placeholder-image.png'} 
+                <Image
+                    src={immobilie.titlePicture?.urls?.[0]?.url?.[0] || '/images/immo_default.png'}
                     alt={immobilie.title}
                     width={100}
                     height={80}

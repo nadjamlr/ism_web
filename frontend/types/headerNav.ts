@@ -1,3 +1,1 @@
-export type HeaderNavProps = {
-    
-}
+export type HeaderNavProps = Record<string, never>

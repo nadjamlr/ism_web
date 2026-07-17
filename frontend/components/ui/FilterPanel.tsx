@@ -6,10 +6,18 @@
 import { useState } from 'react'
 import styles from './FilterPanel.module.css'
 
+type FilterPanelValues = {
+    minPrice: number
+    maxPrice: number
+    rooms: number | null
+    minSize: number
+    maxSize: number
+}
+
 interface FilterPanelProps {
     isOpen: boolean
     onClose: () => void
-    onApply: (filters: any) => void
+    onApply: (filters: FilterPanelValues) => void
 }
 
 export default function FilterPanel({ isOpen, onClose, onApply }: FilterPanelProps) {

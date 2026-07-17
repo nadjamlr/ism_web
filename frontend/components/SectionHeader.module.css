@@ -33,9 +33,18 @@
     flex-wrap: nowrap;
 }
 
+.textboxFull {
+    width: 100%;
+    margin-right: 0;
+}
+
 .line1,
 .line2 {
     white-space: nowrap;
+}
+
+.line2 {
+    text-transform: none;
 }
 
 .imageWrapper {

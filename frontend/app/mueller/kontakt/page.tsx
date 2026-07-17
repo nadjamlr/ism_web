@@ -14,7 +14,7 @@ export default function KontaktPage() {
 
       <SectionHeader 
         line1="Kontakt"
-        line2="infos" 
+        line2="Informationen" 
         img={HeaderImage}
       />
 
@@ -27,6 +27,10 @@ export default function KontaktPage() {
       <SectionText
         heading="Kontakt"
         paragraph1="Füllen Sie gerne das Kontaktformular aus, um weitere Informationen zu unseren Services zu erhalten oder einen Beratungstermin zu vereinbaren."
+        buttonText1="Mail"
+        buttonLink1="mailto:info@ism-mueller.de"
+        buttonText2="Telefon"
+        buttonLink2="tel:+49 89 90 89 96 96"
         contentLeft={<ContactForm />}
       />
       

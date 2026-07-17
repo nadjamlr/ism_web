@@ -9,13 +9,15 @@ import styles from './SectionGridOfThree.module.css'
 import { SectionGridProps } from "@/types/sectionGrid"
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CheckCircledIcon, HeartIcon, ReaderIcon } from '@radix-ui/react-icons'
+import { CheckCircledIcon, HeartIcon, ReaderIcon, GroupIcon, ChatBubbleIcon } from '@radix-ui/react-icons'
 gsap.registerPlugin(ScrollTrigger)
 
 const iconMap: Record<string, typeof CheckCircledIcon> = {
     trust: CheckCircledIcon,
     care: HeartIcon,
     expertise: ReaderIcon,
+    team: GroupIcon,
+    consulting: ChatBubbleIcon,
 }
 
 

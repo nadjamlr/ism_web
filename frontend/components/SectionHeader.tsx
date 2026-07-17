@@ -13,7 +13,7 @@ export default function SectionHeader({line1, line2, img}: HeaderProps) {
     return (
         <section className={styles.sectionFrame}>   
             <div className={styles.header}>
-                <div className={styles.textbox}>
+                <div className={`${styles.textbox} ${!img ? styles.textboxFull : ''}`}>
                     <h1 className={styles.line1}>
                         {line1} 
                     </h1>
@@ -21,9 +21,11 @@ export default function SectionHeader({line1, line2, img}: HeaderProps) {
                         {line2}
                     </h2>
                 </div>
-                <div className={styles.imageWrapper}>
-                    <Image src={img} alt="Header Image" className={styles.headerImage}/>
-                </div>
+                {img && (
+                    <div className={styles.imageWrapper}>
+                        <Image src={img} alt="Header Image" className={styles.headerImage}/>
+                    </div>
+                )}
             </div>
         </section>
     )

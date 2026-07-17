@@ -1,22 +1,106 @@
 {
     "OpenPositions": [
         {
+            "id": "immobilienmakler",
             "title": "Immobilienmakler (m/w/d)",
             "type": "Vollzeit",
             "location": "Düsseldorf",
-            "description": "Sie beraten unsere Kunden kompetent beim Kauf und Verkauf von Wohn- und Gewerbeimmobilien und begleiten den gesamten Vermittlungsprozess von der Erstberatung bis zum Notartermin."
+            "description": "Sie beraten unsere Kunden kompetent beim Kauf und Verkauf von Wohn- und Gewerbeimmobilien und begleiten den gesamten Vermittlungsprozess von der Erstberatung bis zum Notartermin.",
+            "requirements": [
+                "Abgeschlossene kaufmännische Ausbildung, idealerweise im Immobilienbereich",
+                "Erste Erfahrung in der Immobilienvermittlung von Vorteil",
+                "Sicheres, freundliches Auftreten im Kundenkontakt",
+                "Führerschein Klasse B"
+            ],
+            "niceToHave": [
+                "IHK-Sachkundenachweis nach § 34c GewO",
+                "Ortskenntnisse in und um München",
+                "Erfahrung mit Immobilienportalen (z. B. ImmoScout24)"
+            ],
+            "startDate": "Ab sofort",
+            "applicationDocuments": [
+                "Anschreiben",
+                "Lebenslauf",
+                "Relevante Zeugnisse und Nachweise"
+            ],
+            "contactPerson": "Sebastian Müller",
+            "contactEmail": "info@ism-mueller.de"
         },
         {
+            "id": "immobilienverwalter",
             "title": "Immobilienverwalter (m/w/d)",
             "type": "Vollzeit",
             "location": "Düsseldorf",
-            "description": "Sie übernehmen die kaufmännische und technische Verwaltung unseres Immobilienbestands und sind Ansprechpartner für Eigentümer und Mieter."
+            "description": "Sie übernehmen die kaufmännische und technische Verwaltung unseres Immobilienbestands und sind Ansprechpartner für Eigentümer und Mieter.",
+            "requirements": [
+                "Abgeschlossene kaufmännische Ausbildung, idealerweise im Immobilienbereich",
+                "Erfahrung in der WEG- oder Mietverwaltung",
+                "Strukturierte und selbstständige Arbeitsweise",
+                "Gute Kommunikationsfähigkeiten"
+            ],
+            "niceToHave": [
+                "Kenntnisse im WEG- und Mietrecht",
+                "Erfahrung mit Hausverwaltungssoftware",
+                "Führerschein Klasse B"
+            ],
+            "startDate": "Ab sofort",
+            "applicationDocuments": [
+                "Anschreiben",
+                "Lebenslauf",
+                "Relevante Zeugnisse und Nachweise"
+            ],
+            "contactPerson": "Sebastian Müller",
+            "contactEmail": "info@ism-mueller.de"
         },
         {
+            "id": "werkstudent-marketing",
             "title": "Werkstudent Marketing (m/w/d)",
             "type": "Teilzeit",
             "location": "Düsseldorf",
-            "description": "Sie unterstützen unser Team bei der Erstellung von Exposés, Social-Media-Inhalten und der Pflege unserer Online-Auftritte."
+            "description": "Sie unterstützen unser Team bei der Erstellung von Exposés, Social-Media-Inhalten und der Pflege unserer Online-Auftritte.",
+            "requirements": [
+                "Immatrikulation an einer Hochschule oder Universität",
+                "Erste Erfahrung mit Social Media und Content-Erstellung",
+                "Sicherer Umgang mit gängigen Design-Tools (z. B. Canva, Adobe)",
+                "Zuverlässigkeit und eigenständige Arbeitsweise"
+            ],
+            "niceToHave": [
+                "Erfahrung mit Bild- und Videobearbeitung",
+                "Interesse an der Immobilienbranche",
+                "Grundkenntnisse in SEO"
+            ],
+            "startDate": "Nach Vereinbarung",
+            "applicationDocuments": [
+                "Anschreiben",
+                "Lebenslauf",
+                "Immatrikulationsbescheinigung"
+            ],
+            "contactPerson": "Sebastian Müller",
+            "contactEmail": "info@ism-mueller.de"
+        },
+        {
+            "id": "initiativbewerbung",
+            "title": "Initiativbewerbung (m/w/d)",
+            "type": "Initiativ",
+            "location": "Düsseldorf",
+            "description": "Sie haben in unseren aktuellen Stellenausschreibungen nichts Passendes gefunden, möchten aber dennoch Teil unseres Teams werden? Wir freuen uns jederzeit über Initiativbewerbungen von motivierten Persönlichkeiten aus der Immobilienbranche.",
+            "requirements": [
+                "Erfahrung oder Interesse im Immobilienbereich",
+                "Freundliches und professionelles Auftreten",
+                "Motivation, sich in ein familiäres Team einzubringen"
+            ],
+            "niceToHave": [
+                "Regionale Marktkenntnisse",
+                "Erste praktische Erfahrung in der Immobilienbranche"
+            ],
+            "startDate": "Nach Vereinbarung",
+            "applicationDocuments": [
+                "Anschreiben mit Angabe des Wunschbereichs",
+                "Lebenslauf",
+                "Relevante Zeugnisse und Nachweise"
+            ],
+            "contactPerson": "Sebastian Müller",
+            "contactEmail": "info@ism-mueller.de"
         }
     ]
 }

@@ -5,6 +5,7 @@
 
 // Imports
 import { useRef, useEffect } from 'react'
+import Link from 'next/link'
 import styles from './SectionOpenPositions.module.css'
 import { SectionOpenPositionsProps } from '@/types/openPosition'
 import { gsap } from 'gsap'
@@ -14,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function SectionOpenPositions({ heading = 'Offene Stellen', positions }: SectionOpenPositionsProps) {
     const sectionRef = useRef<HTMLDivElement>(null)
-    const cardRefs = useRef<HTMLDivElement[]>([])
+    const cardRefs = useRef<HTMLAnchorElement[]>([])
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -49,9 +50,10 @@ export default function SectionOpenPositions({ heading = 'Offene Stellen', posit
 
                 <div className={styles.positions}>
                     {positions.map((position, index) => (
-                        <div
+                        <Link
+                            href={`/mueller/karriere/${position.id}`}
                             className={styles.card}
-                            key={index}
+                            key={position.id}
                             ref={(el) => { if (el) cardRefs.current[index] = el }}
                         >
                             <div className={styles.cardHeader}>
@@ -62,7 +64,7 @@ export default function SectionOpenPositions({ heading = 'Offene Stellen', posit
                                 </div>
                             </div>
                             <p className={styles.description}>{position.description}</p>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </div>

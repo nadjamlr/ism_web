@@ -6,7 +6,7 @@
 import { useState, useMemo } from 'react'
 import { SectionImmoSearch2Props } from '@/types/sectionImmoSearch2'
 import styles from './SectionImmoSearch2.module.css'
-import CardImmo from './ui/Cards/CardImmo'
+import CardImmoSearch from './ui/Cards/CardImmoSearch'
 import FilterDropdown from './ui/FilterDropdown'
 import { ImmobilienProps } from '@/types/immobilie'
 import { ImmoScoutData } from '@/data/content/immoscout-data'
@@ -60,16 +60,6 @@ export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props
         hasGarden: null,
     })
 
-    // Verfügbare Locations extrahieren
-    const availableLocations = useMemo(() => {
-        const locations = new Set<string>()
-        immobilien.forEach(immo => {
-            locations.add(immo.address.city)
-            if (immo.address.quarter) locations.add(immo.address.quarter)
-        })
-        return Array.from(locations).sort()
-    }, [])
-
     // Nur filtern wenn Filter gesetzt sind
     const filteredImmobilien = useMemo(() => {
         return immobilien.filter(immo => {
@@ -120,7 +110,7 @@ export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props
         setSelectedImmoId(selectedImmoId === id ? null : id)
     }
 
-    const updateFilter = (key: keyof Filters, value: any) => {
+    const updateFilter = (key: keyof Filters, value: Filters[keyof Filters]) => {
         setFilters(prev => ({ ...prev, [key]: value }))
     }
 
@@ -163,7 +153,6 @@ export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props
                             label="Standort"
                             type="location"
                             value={filters.locations}
-                            options={availableLocations}
                             onChange={(value) => updateFilter('locations', value)}
                             onClear={() => clearFilter('locations')}
                         />
@@ -249,8 +238,8 @@ export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props
                     {filteredImmobilien.length > 0 ? (
                         filteredImmobilien.map((immo) => (
                             <div key={immo['@id']} id={`immo-${immo['@id']}`}>
-                                <CardImmo 
-                                    immobilie={immo} 
+                                <CardImmoSearch
+                                    immobilie={immo}
                                     isSelected={selectedImmoId === immo['@id']}
                                     onClick={() => handleCardClick(immo['@id'])}
                                 />

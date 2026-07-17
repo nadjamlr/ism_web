@@ -11,6 +11,7 @@ import { ImmobilienProps } from "@/types/immobilie";
 import { notFound } from "next/navigation";
 import Eckdaten from "@/components/ui/Eckdaten";
 import SearchMap from "@/components/ui/SearchMap";
+import { EckdatenItem } from "@/types/eckdaten";
 
 
 export default async function ExposePage({params}
@@ -59,7 +60,7 @@ export default async function ExposePage({params}
       immobilie.parkingSpaceType && immobilie.parkingSpaceType !== "NONE" ? { title: "parking", info: immobilie.parkingSpaceType } : null,
       immobilie.energyPerformanceCertificate?.energyEfficiencyClass ? { title: "energyclass", info: immobilie.energyPerformanceCertificate.energyEfficiencyClass } : null,
       immobilie.energyPerformanceCertificate?.thermalCharacteristic ? { title: "energyconsumption", info: `${immobilie.energyPerformanceCertificate.thermalCharacteristic} kWh/(m²·a)` } : null,
-    ].filter(Boolean) as any[]
+    ].filter(Boolean) as EckdatenItem[]
 
 
     const ausstattung = [

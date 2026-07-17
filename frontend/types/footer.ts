@@ -1,3 +1,1 @@
-export type FooterProps = {
-    
-}
+export type FooterProps = Record<string, never>

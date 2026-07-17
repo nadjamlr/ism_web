@@ -32,10 +32,7 @@ export default function VermietungPage() {
         data={dataServices}
       />
 
-      <SectionFormLinks
-        heading="Forms"
-        paragraph="Sie wollen"
-      />
+      <SectionFormLinks />
 
       
     </main>

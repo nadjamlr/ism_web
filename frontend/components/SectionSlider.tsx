@@ -29,11 +29,12 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
     const [isDragging, setIsDragging] = useState(false)
     const [startX, setStartX] = useState(0)
     const [scrollLeft, setScrollLeft] = useState(0)
-    const [isExpanded, setIsExpanded] = useState(false)
-    const [atStart, setAtStart] = useState(true)
-    const [atEnd, setAtEnd] = useState(false)
+    const prevExpandedRef = useRef(false)
 
     const maxIndex = Math.max(0, data.length - cardsPerView)
+    const atStart = currentIndex === 0
+    const atEnd = currentIndex >= maxIndex
+    const isExpanded = currentIndex > 0
 
     useEffect(() => {
         const updateCardsPerView = () => {
@@ -92,20 +93,6 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
     }, [])
 
     // Zentrale Animation: reagiert auf jeden currentIndex-Wechsel
-    useEffect(() => {
-        const shouldExpand = currentIndex > 0
-        setAtStart(currentIndex === 0)
-        setAtEnd(currentIndex >= maxIndex)
-
-        if (shouldExpand && !isExpanded) {
-            setIsExpanded(true)
-            animateExpand(true)
-        } else if (!shouldExpand && isExpanded) {
-            setIsExpanded(false)
-            animateExpand(false)
-        }
-    }, [currentIndex, maxIndex])
-
     // GSAP Animation für Expand/Collapse (nur headerContainer + title, nicht die arrows)
     const animateExpand = (expand: boolean) => {
         if (!headerContainerRef.current || !titleRef.current) return
@@ -138,6 +125,13 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
             }, '<')
         }
     }
+
+    useEffect(() => {
+        if (isExpanded !== prevExpandedRef.current) {
+            prevExpandedRef.current = isExpanded
+            animateExpand(isExpanded)
+        }
+    }, [isExpanded])
 
     const goToPrevious = () => {
         setCurrentIndex(prev => Math.max(0, prev - 1))
