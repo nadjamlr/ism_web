@@ -10,19 +10,26 @@ import SelectField from "@/components/ui/SelectField"
 import CheckboxField from "@/components/ui/CheckboxField"
 import Button from "@/components/ui/Button"
 import styles from "./contactForm.module.css"
-import { send } from 'process'
+import { ContactFormProps } from "@/types/contactForm"
 
 
-export default function ContactForm () {
+export default function ContactForm ({ immoscoutId, exposeLink }: ContactFormProps) {
     const [submitted, setSubmitted] = useState(false)
 
     const handleSubmit = () => {
-        
+
         setSubmitted(true)
     }
 
     return (
         <div className={styles.contactForm}>
+            {immoscoutId && (
+                <h4 className={styles.immoscoutId}>ImmoScout ID: {immoscoutId}</h4>
+            )}
+
+            {immoscoutId && <input type="hidden" name="immoscoutId" value={immoscoutId} readOnly />}
+            {exposeLink && <input type="hidden" name="exposeLink" value={exposeLink} readOnly />}
+
             <div className={styles.row}>
                 <SelectField
                     label="Anrede"

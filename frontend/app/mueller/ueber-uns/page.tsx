@@ -27,7 +27,7 @@ export default function AboutPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="Über"
+        line1="ÜBER"
         line2="ISM Müller" 
         img={HeaderImage}
       />
@@ -62,9 +62,10 @@ export default function AboutPage() {
       <SectionText
         heading="Kontakt"
         paragraph1="Füllen Sie gerne das Kontaktformular aus, um weitere Informationen zu unseren Services zu erhalten oder einen Beratungstermin zu vereinbaren."
-        paragraph2="Kontakt"
         buttonText1="Mail"
+        buttonLink1="mailto:info@ism-mueller.de"
         buttonText2="Anrufen"
+        buttonLink2="tel:+49 89 90 89 96 96"
         contentLeft={<ContactForm />}
       />
 

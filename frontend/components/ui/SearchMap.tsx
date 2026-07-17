@@ -29,6 +29,11 @@ const Popup = dynamic(
   { ssr: false }
 )
 
+const MapZoomControls = dynamic(
+  () => import('./MapZoomControls'),
+  { ssr: false }
+)
+
 
 export default function SearchMap({ immobilien, onMarkerClick, selectedId }: SearchMapProps) {
     const [mounted, setMounted] = useState(false)
@@ -63,12 +68,13 @@ export default function SearchMap({ immobilien, onMarkerClick, selectedId }: Sea
                 zoom={11}
                 className={styles.map}
                 scrollWheelZoom={true}
+                zoomControl={false}
             >
                 <TileLayer
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
                 />
-                
+
                 {immobilien.map((immo) => (
                     <Marker
                         key={immo['@id']}
@@ -82,13 +88,9 @@ export default function SearchMap({ immobilien, onMarkerClick, selectedId }: Sea
                         </Popup>
                     </Marker>
                 ))}
+
+                <MapZoomControls />
             </MapContainer>
-            
-            {/* Zoom Controls */}
-            <div className={styles.zoomControls}>
-                <button className={styles.zoomButton}>🔍+</button>
-                <button className={styles.zoomButton}>🔍−</button>
-            </div>
         </div>
     )
 }

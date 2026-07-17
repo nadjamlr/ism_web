@@ -37,7 +37,7 @@ export default function CheckboxField({ label, name, required, checked, onChange
                 />
                 <span className={`${styles.toggle} ${validationError ? styles.toggleError : ''}`} />
                 <span className={styles.label}>
-                    {label}{required && ' *'}
+                    <p>{label}{required && ' *'}</p>
                 </span>
             </label>
             {validationError && <span className={styles.errorMessage}>{validationError}</span>}

@@ -16,7 +16,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 
-export default function SectionText({heading, paragraph1, paragraph2, contentLeft, contentIsImage, imgPath, contentIsForms, formType, buttonText1, buttonLink1, buttonText2, buttonLink2}: SectionTextProps) {
+export default function SectionText({heading, paragraph1, paragraph2, contentLeft, contentIsImage, imgPath, contentIsForms, formType, buttonText1, buttonLink1, buttonText2, buttonLink2, immoscoutId, exposeLink}: SectionTextProps) {
     const sectionRef = useRef<HTMLDivElement>(null)
     const textRef = useRef<HTMLDivElement>(null)
     const leftRef = useRef<HTMLDivElement>(null)
@@ -70,13 +70,13 @@ export default function SectionText({heading, paragraph1, paragraph2, contentLef
                             <Image
                                 src={imgPath}
                                 alt={heading}
+                                fill
+                                style={{ objectFit: 'cover' }}
                             />
                         </div>
                     ) : contentIsForms && formType ==="contact" ? (
                         <div className={styles.form}>
-                            <ContactForm>
-
-                            </ContactForm>
+                            <ContactForm immoscoutId={immoscoutId} exposeLink={exposeLink} />
                         </div>
                     ) : contentIsForms && formType === "bewertung" ? (
                         <div className={styles.form}>

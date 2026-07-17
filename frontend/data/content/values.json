@@ -1,17 +1,17 @@
 {
     "Values": [
         {
-            "icon": "",
+            "icon": "trust",
             "title": "Vertrauen",
             "description": "Ihre Immobilie ist Vertrauenssache. Wir begleiten unsere Kundinnen und Kunden ehrlich, transparent und zuverlässig vom ersten Gespräch bis zum erfolgreichen Abschluss."
         },
         {
-            "icon": "",
+            "icon": "care",
             "title": "Persönliche Betreuung",
             "description": "Als Familienunternehmen nehmen wir uns bewusst Zeit für Ihre individuellen Wünsche und begleiten Sie mit persönlicher Beratung statt anonymer Abwicklung. Dank kurzer Wege und direkter Ansprechpartner stehen wir Ihnen jederzeit verlässlich und persönlich zur Seite."
         },
         {
-            "icon": "",
+            "icon": "expertise",
             "title": "Expertise",
             "description": "Mit unserer langjährigen Erfahrung in und um München sowie fundierten Marktkenntnissen bieten wir eine professionelle und realistische Beratung."
         }

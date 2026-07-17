@@ -10,6 +10,7 @@ import SectionText from "@/components/SectionText";
 import { ImmobilienProps } from "@/types/immobilie";
 import { notFound } from "next/navigation";
 import Eckdaten from "@/components/ui/Eckdaten";
+import SearchMap from "@/components/ui/SearchMap";
 
 
 export default async function ExposePage({params}
@@ -95,7 +96,7 @@ export default async function ExposePage({params}
           heading="Beschreibung"
           paragraph1={immobilie.descriptionNote}
           contentIsImage={true}
-          imgPath={immobilie.titlePicture}
+          imgPath={immobilie.titlePicture?.urls?.[0]?.url?.[0]}
         />
       )}
 
@@ -103,6 +104,7 @@ export default async function ExposePage({params}
         <SectionText
           heading="Lage"
           paragraph1={immobilie.locationNote}
+          contentLeft={<SearchMap immobilien={[immobilie]} />}
         />
       )}
 
@@ -128,6 +130,8 @@ export default async function ExposePage({params}
         buttonText2="Telefon"
         contentIsForms={true}
         formType="contact"
+        immoscoutId={immobilie["@id"]}
+        exposeLink={`/immobilien/${exposeId}`}
       />
 
       {weitereImmobilien.length > 0 && (

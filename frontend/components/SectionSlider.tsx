@@ -11,14 +11,11 @@ import { SectionSliderProps } from '@/types/sectionSlider'
 import { ImmobilienProps } from '@/types/immobilie'
 import CardImmo from './ui/Cards/CardImmo'
 import CardTeam from './ui/Cards/CardTeam'
-import Image from 'next/image'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { EmployeeProps } from '@/types/employee'
+import { ChevronLeftIcon, ChevronRightIcon } from '@radix-ui/react-icons'
 gsap.registerPlugin(ScrollTrigger)
-
-const ArrowLeft = '/icons/arrow_left_wht.svg'
-const ArrowRight = '/icons/arrow_right_wht.svg'
 
 export default function SectionSlider({ cardType, data, title }: SectionSliderProps) {
     const router = useRouter()
@@ -245,32 +242,26 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
             <div className={styles.sectionSlider}>
                 <div className={styles.headerContainer} ref={headerContainerRef}>
                     <div className={styles.arrowControls}>
-                        <button
-                            className={styles.arrow}
-                            onClick={goToPrevious}
-                            disabled={currentIndex === 0}
-                            aria-label="Vorherige Karten"
-                        >
-                            <Image
-                                src={ArrowLeft}
-                                alt="Zurück"
-                                width={24}
-                                height={24}
-                            />
-                        </button>
-                        <button
-                            className={styles.arrow}
-                            onClick={goToNext}
-                            disabled={currentIndex === maxIndex}
-                            aria-label="Nächste Karten"
-                        >
-                            <Image
-                                src={ArrowRight}
-                                alt="Weiter"
-                                width={24}
-                                height={24}
-                            />
-                        </button>
+                        {maxIndex > 0 && (
+                            <>
+                                <button
+                                    className={styles.arrow}
+                                    onClick={goToPrevious}
+                                    disabled={currentIndex === 0}
+                                    aria-label="Vorherige Karten"
+                                >
+                                    <ChevronLeftIcon width={24} height={24} />
+                                </button>
+                                <button
+                                    className={styles.arrow}
+                                    onClick={goToNext}
+                                    disabled={currentIndex === maxIndex}
+                                    aria-label="Nächste Karten"
+                                >
+                                    <ChevronRightIcon width={24} height={24} />
+                                </button>
+                            </>
+                        )}
                     </div>
                     <h2 className={styles.title} ref={titleRef}>{title}</h2>
                 </div>
@@ -307,18 +298,20 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
                         </div>
                     </div>
 
-                    <div className={styles.indicators}>
-                        {Array.from({ length: maxIndex + 1 }).map((_, index) => (
-                            <button
-                                key={index}
-                                className={`${styles.indicator} ${
-                                    index === currentIndex ? styles.activeIndicator : ''
-                                }`}
-                                onClick={() => setCurrentIndex(index)}
-                                aria-label={`Gehe zu Position ${index + 1}`}
-                            />
-                        ))}
-                    </div>
+                    {maxIndex > 0 && (
+                        <div className={styles.indicators}>
+                            {Array.from({ length: maxIndex + 1 }).map((_, index) => (
+                                <button
+                                    key={index}
+                                    className={`${styles.indicator} ${
+                                        index === currentIndex ? styles.activeIndicator : ''
+                                    }`}
+                                    onClick={() => setCurrentIndex(index)}
+                                    aria-label={`Gehe zu Position ${index + 1}`}
+                                />
+                            ))}
+                        </div>
+                    )}
                 </div>
                 
             </div>

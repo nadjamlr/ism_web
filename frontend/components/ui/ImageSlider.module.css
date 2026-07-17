@@ -33,11 +33,12 @@
     top: 50%;
     transform: translateY(-50%);
     border: none;
-    width: 16px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: var(--color-primary-white);
     cursor: pointer;
     transition: all 0.3s ease;
     z-index: 10;
@@ -60,9 +61,114 @@
     right: 16px;
 }
 
-/* SVG innerhalb der Arrow Buttons */
-.arrow img {
-    filter: brightness(0) invert(1); /* Falls deine SVGs nicht weiß sind */
+/* Arrows stacked bottom-right (lightbox variant) */
+.arrow.arrowStacked {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+}
+
+.arrow.arrowStacked.arrowLeft {
+    left: auto;
+    right: 56px;
+}
+
+.arrow.arrowStacked.arrowRight {
+    right: 16px;
+}
+
+.arrow.arrowStacked:hover {
+    transform: scale(1.1);
+}
+
+.arrow.arrowStacked:active {
+    transform: scale(0.95);
+}
+
+.clickable {
+    cursor: zoom-in;
+}
+
+/* Lightbox */
+.lightboxOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 1000;
+}
+
+.lightboxContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    max-width: 1400px;
+}
+
+.lightboxImageWrapper {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.lightboxCounter {
+    flex-shrink: 0;
+    color: var(--color-primary-white);
+    font-family: var(--font-redhat);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+}
+
+.lightboxClose {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary-white);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    z-index: 1001;
+}
+
+.lightboxArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary-white);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.lightboxArrowLeft {
+    left: 1.5rem;
+}
+
+.lightboxArrowRight {
+    right: 1.5rem;
 }
 
 /* Indicator Dots */

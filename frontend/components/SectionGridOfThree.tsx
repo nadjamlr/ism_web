@@ -5,12 +5,18 @@
 
 // Imports
 import { useRef, useEffect } from 'react'
-import Image from 'next/image'
 import styles from './SectionGridOfThree.module.css'
 import { SectionGridProps } from "@/types/sectionGrid"
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { CheckCircledIcon, HeartIcon, ReaderIcon } from '@radix-ui/react-icons'
 gsap.registerPlugin(ScrollTrigger)
+
+const iconMap: Record<string, typeof CheckCircledIcon> = {
+    trust: CheckCircledIcon,
+    care: HeartIcon,
+    expertise: ReaderIcon,
+}
 
 
 export default function SectionGridofThree({ data, heading }: SectionGridProps) {
@@ -50,22 +56,23 @@ export default function SectionGridofThree({ data, heading }: SectionGridProps) 
             </h2>
 
             <div className={styles.grid}>
-                {data.map((item, index) => (
-                    <div
-                        className={styles.item}
-                        key={index}
-                        ref={(el) => { if (el) itemRefs.current[index] = el }}
-                    >
-                        <Image
-                            src={item.icon}
-                            alt={item.title}
-                            width={100}
-                            height={100}
-                        />
-                        <h3>{item.title}</h3>
-                        <p>{item.description}</p>
-                    </div>
-                ))}
+                {data.map((item, index) => {
+                    const IconComponent = iconMap[item.icon]
+
+                    return (
+                        <div
+                            className={styles.item}
+                            key={index}
+                            ref={(el) => { if (el) itemRefs.current[index] = el }}
+                        >
+                            {IconComponent && (
+                                <IconComponent className={styles.icon} width={48} height={48} />
+                            )}
+                            <h3>{item.title}</h3>
+                            <p>{item.description}</p>
+                        </div>
+                    )
+                })}
             </div>
         </div>
     )

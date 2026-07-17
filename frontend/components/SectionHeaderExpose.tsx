@@ -9,7 +9,7 @@ import ImageSlider from './ui/ImageSlider';
 import Button from './ui/Button';
 import DownloadIcon from '@/public/icons/download-button-icon-blk.svg'
 import FloorPlanIcon from '@/public/icons/floor-pla-button-icon-blk.png'
-import LocationIcon from '@/public/icons/location-button-icon-blk.svg'
+import LocationIcon from '@/public/icons/location-button-icon-red.svg'
 
 
 export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, kaltmiete, nk, floorPlan}: HeaderExposeProps) {
@@ -22,7 +22,7 @@ export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, 
             <div className={styles.headerExpose}>
                 <div className={styles.textbox}>
 
-                    <div className={styles.heading}>
+                    <div className={styles.headingBox}>
                         <h3 className={styles.line1}>
                             {line1} 
                         </h3>
@@ -34,19 +34,19 @@ export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, 
                     <div className={styles.detailBox}>
                         <div className={styles.detailRow}>
                             <div className={styles.detailHeading}>
-                                <h4>Gesamtmiete:</h4>
+                                <h3>Gesamtmiete:</h3>
                             </div>
                             <h5>{gesamtmiete} €</h5>
                         </div>
                         <div className={styles.detailRow}>
                             <div className={styles.detailHeading}>
-                                <h4>Kaltmiete:</h4>
+                                <h3>Kaltmiete:</h3>
                             </div>
                             <h5>{kaltmiete} €</h5>
                         </div>
                         <div className={styles.detailRow}>
                             <div className={styles.detailHeading}>
-                                <h4>Nebenkosten:</h4>
+                                <h3>Nebenkosten:</h3>
                             </div>
                             <h5>{nk} €</h5>
                         </div>
@@ -70,6 +70,7 @@ export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, 
                 <div className={styles.imageWrapper}>
                     <ImageSlider
                         images={imageSrcs}
+                        lightbox
                     />
                 </div>
             </div>
