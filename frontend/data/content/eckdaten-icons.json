@@ -2,50 +2,62 @@
     "EckdatenIcons": [
         {
             "title": "size",
+            "label": "Wohnfläche",
             "icon": "/icons/qm-card-icon.svg"
         },
         {
             "title": "floor",
+            "label": "Etage",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "flooramount",
+            "label": "Etagenanzahl",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "rooms",
+            "label": "Zimmer",
             "icon": "/icons/beds-card-icon.svg"
         },
         {
             "title": "bedrooms",
+            "label": "Schlafzimmer",
             "icon": "/icons/beds-card-icon.svg"
         },
         {
             "title": "bathrooms",
+            "label": "Badezimmer",
             "icon": "/icons/baths-card-icon.svg"
         },
         {
             "title": "outdoor",
+            "label": "Außenbereich",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "parking",
+            "label": "Stellplatz",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "energyclass",
+            "label": "Energieeffizienzklasse",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "moveindate",
+            "label": "Einzugsdatum",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "year",
+            "label": "Baujahr",
             "icon": "/icons/location-card-icon.svg"
         },
         {
             "title": "energyconsumption",
+            "label": "Energieverbrauch",
             "icon": "/icons/location-card-icon.svg"
         }
     ]

@@ -25,7 +25,7 @@ export default function ImmobilienKaufPage() {
 
       <SectionText
         heading="anfragen"
-        paragraph1="Haben Sie Interesse an einer unserer Immobilien? Nutzen Sie einfach das Kontaktformular, und wir melden uns schnellstmöglich persönlich bei Ihnen. Wir freuen uns auf Ihre Nachricht."
+        paragraph1="Haben Sie Interesse an einer unseren Immobilien? /n Nutzen Sie einfach das Kontaktformular, und wir melden uns schnellstmöglich persönlich bei Ihnen. Wir freuen uns auf Ihre Nachricht."
         paragraph2="Kontakt"
         buttonText1="Mail"
         buttonLink1="mailto:info@ism-mueller.de"

@@ -28,7 +28,11 @@
     gap: 1rem;
     flex-shrink: 0;
     overflow-y: auto;
-    padding-right: 0.5rem;
+    /* Reserviert dauerhaft Platz für die Scrollbar, damit ihr Erscheinen/Verschwinden
+       nicht die Kartenbreite (und über aspect-ratio die Höhe) verschiebt - das würde
+       sonst den ResizeObserver in SectionImmoSearchMap in eine Endlosschleife treiben. */
+    scrollbar-gutter: stable;
+    padding: 1.5rem 1rem;
 }
 
 .immobilien::-webkit-scrollbar {
@@ -49,8 +53,7 @@
     position: sticky;
     width: 50%;
     top: 2rem;
-    height: fit-content;
-    max-height: calc(100vh - 250px);
+    height: 65vh;
 }
 
 .noResults {

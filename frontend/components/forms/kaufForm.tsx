@@ -95,6 +95,8 @@ export default function KaufForm () {
                 <InputField
                     label="Größe in m²"
                     name="m²"
+                    type="number"
+                    required
                     showError={submitted}
                 />
             </div>

@@ -1,7 +1,9 @@
 .selectField {
     position: relative;
     width: 100%;
-    padding: 1.2rem 0 0.6rem;
+    padding: 1.3rem 2.2rem 0.5rem 0;
+    background-color: transparent;
+    border: none;
     border-bottom: 1px solid var(--color-secondary-100);
     cursor: pointer;
     transition: border-color 0.3s ease;
@@ -27,7 +29,7 @@
 }
 
 .labelActive {
-    top: 0.2rem;
+    top: 0.55rem;
     transform: translateY(0);
     font-size: 0.75rem;
     color: var(--color-primary-red);
@@ -51,6 +53,14 @@
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
+    /* Verhindert, dass der Browser die native Dropdown-Liste im OS-Dark-Mode
+       rendert (dort landet man sonst bei weißem Text auf weißem Grund). */
+    color-scheme: light;
+}
+
+.select option {
+    color: var(--color-primary-black);
+    background: var(--color-primary-white);
 }
 
 .placeholder {
@@ -60,7 +70,7 @@
 .selectField::after {
     content: '';
     position: absolute;
-    right: 0;
+    right: 1rem;
     top: 50%;
     transform: translateY(-50%);
     width: 0;

@@ -13,6 +13,7 @@ export default function SectionImmoSearchFilterBar({
     clearAllFilters,
     hasActiveFilters,
     resultCount,
+    viewToggle,
 }: SectionImmoSearchFilterBarProps) {
     return (
         <div className={styles.filterBar}>
@@ -105,6 +106,12 @@ export default function SectionImmoSearchFilterBar({
                     >
                         Alle Filter zurücksetzen
                     </button>
+                )}
+
+                {viewToggle && (
+                    <div className={styles.viewToggleSlot}>
+                        {viewToggle}
+                    </div>
                 )}
             </div>
 

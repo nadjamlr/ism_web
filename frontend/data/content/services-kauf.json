@@ -1,0 +1,24 @@
+{
+    "Services": [
+        {
+            "title": "Besichtigungen & Objektberatung",
+            "description": "Wir organisieren Besichtigungstermine und beraten Sie vor Ort in den Immobilien in Bezug auf Ihre Wünsche und Vorstellungen."
+        },
+        {
+            "title": "Verhandlungsunterstützung",
+            "description": "Wir begleiten Sie bei Preisverhandlungen und helfen dabei, faire Konditionen für Käufer und Verkäufer zu erzielen."
+        },
+        {
+            "title": "Vorbereitung von Kaufverträgen",
+            "description": "Wir besorgen alle notwendigen Unterlagen und bereiten die Kaufverträge vor, sodass alle rechtlichen Schritte professionell und korrekt abgewickelt werden."
+        },
+        {
+            "title": "Abnahme und Übergabe der Immobilie",
+            "description": "Wir begleiten Sie zuverlässig bei der Abnahme und Übergabe. Dabei prüfen wir alle Details und klären offene Fragen, damit Sie Ihre Immobilie in einwandfreiem Zustand erhalten."
+        },
+        {
+            "title": "Persönlicher Ansprechpartner",
+            "description": "Von der ersten Anfrage bis zur Schlüsselübergabe stehen wir Ihnen als feste Ansprechpartner persönlich und zuverlässig zur Seite."
+        }
+    ]
+}

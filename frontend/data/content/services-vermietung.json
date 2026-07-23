@@ -1,0 +1,28 @@
+{
+    "Services": [
+        {
+            "title": "Individuelle Vermietungsberatung",
+            "description": "Wir analysieren Ihre Immobilie, besprechen Ihre Ziele und entwickeln eine maßgeschneiderte Vermietungsstrategie."
+        },
+        {
+            "title": "Marktgerechte Mietpreisermittlung",
+            "description": "Mit unserer fundierten Marktkenntnis erstellen wir eine realistische und transparente Mietwertermittlung."
+        },
+        {
+            "title": "Professionelle Vermarktung",
+            "description": "Für eine erfolgreiche Vermietung setzen wir auf eine moderne und hochwertige Präsentation Ihrer Immobilie. Dazu gehören professionelle und realistische Fotos sowie ansprechende Exposés, die Ihre Immobilie von ihrer besten Seite zeigen."
+        },
+        {
+            "title": "Besichtigungsorganisation & Interessentenprüfung",
+            "description": "Wir koordinieren Termine, betreuen Interessenten persönlich und prüfen Bewerber sorgfältig auf Seriosität und Bonität."
+        },
+        {
+            "title": "Mietvertrag",
+            "description": "Wir erstellen rechtssichere Mietverträge und beraten Sie dabei umfassend, damit Sie die Vermietung Ihrer Immobilie sicher und unkompliziert abschließen können."
+        },
+        {
+            "title": "Abnahme und Übergabe",
+            "description": "Wir führen die Abnahme und Übergabe Ihrer Immobilie zuverlässig für Sie durch. Dabei prüfen wir den Zustand der Immobilie und sorgen dafür, dass alles ordnungsgemäß dokumentiert wird."
+        }
+    ]
+}

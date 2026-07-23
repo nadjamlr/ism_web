@@ -16,7 +16,7 @@ import { filterImmobilien } from '@/lib/filterImmobilien'
 
 const immobilien: ImmobilienProps[] = ImmoScoutData['realestates.realEstates'].realEstateList.realEstateElement
 
-export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props) {
+export default function SectionImmoSearchRaster({ immotype, viewToggle }: SectionImmoSearch2Props) {
     const router = useRouter()
     const { filters, updateFilter, clearFilter, clearAllFilters, hasActiveFilters } = useImmoFilters()
 
@@ -36,6 +36,7 @@ export default function SectionImmoSearch2({ immotype }: SectionImmoSearch2Props
                     clearAllFilters={clearAllFilters}
                     hasActiveFilters={hasActiveFilters}
                     resultCount={filteredImmobilien.length}
+                    viewToggle={viewToggle}
                 />
 
                 {/* Immobilien-Grid */}

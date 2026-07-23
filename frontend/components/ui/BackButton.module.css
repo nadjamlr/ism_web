@@ -1,9 +1,15 @@
+.sectionFrame {
+    display: flex;
+    width: 100%;
+    padding: 0 1rem;
+}
+
 .backButton {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.6rem 1.2rem 0.6rem 0.9rem;
-    margin: 1.5rem 0 0 1rem;
+    margin: 1.5rem 0 0 6rem;
     background: var(--color-primary-white);
     border: 2px solid var(--color-secondary-100);
     border-radius: 40px;
@@ -18,4 +24,23 @@
 .backButton:hover {
     border-color: var(--color-primary-red);
     color: var(--color-primary-red);
+}
+
+/* Gleiche Breakpoints wie SectionHeaderExpose .textbox */
+@media (max-width: 1024px) {
+    .backButton {
+        margin-left: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .backButton {
+        margin-left: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .backButton {
+        margin-left: 1rem;
+    }
 }

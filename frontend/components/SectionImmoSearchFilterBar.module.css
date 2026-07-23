@@ -14,6 +14,12 @@
     gap: 0.6rem;
 }
 
+.viewToggleSlot {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
 .clearAllButton {
     padding: 0.4rem 0.9rem;
     background: none;

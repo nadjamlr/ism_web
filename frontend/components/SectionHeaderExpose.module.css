@@ -38,6 +38,12 @@
 .detailBox {
     width: 100%;
     display: flex;
+    flex-direction: row;
+    gap: 3rem;
+}
+
+.detailColumn {
+    display: flex;
     flex-direction: column;
     gap: 0.7rem;
 }

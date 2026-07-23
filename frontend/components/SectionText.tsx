@@ -11,6 +11,7 @@ import Button from './ui/Button'
 import Image from 'next/image'
 import ContactForm from './forms/contactForm'
 import BewertungForm from './forms/bewertungForm'
+import KaufForm from './forms/kaufForm'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
@@ -83,6 +84,10 @@ export default function SectionText({heading, paragraph1, paragraph2, contentLef
                             <BewertungForm>
 
                             </BewertungForm>
+                        </div>
+                    ) : contentIsForms && formType === "kauf" ? (
+                        <div className={styles.form}>
+                            <KaufForm />
                         </div>
                     ) : (
                         contentLeft

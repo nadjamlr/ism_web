@@ -7,5 +7,15 @@ export type HeaderExposeProps = {
     gesamtmiete: number;
     kaltmiete: number;
     nk: number;
+    pricePerSqm?: number;
+    deposit?: number;
+    parkingCost?: number;
     floorPlan?: string;
+    immoscoutId?: string;
+    address: {
+        street?: string;
+        houseNumber?: string;
+        postcode: string;
+        city: string;
+    };
 }

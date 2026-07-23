@@ -42,7 +42,8 @@
 .details {
     padding: 0.5rem 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr) auto;
+    align-items: end;
 }
 
 .detail {
@@ -55,6 +56,15 @@
 }
 
 .priceInfo {
-    width: 100%;
-    align-items: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    white-space: nowrap;
+}
+
+.price {
+    color: var(--color-primary-red);
+    font-weight: 600;
 }

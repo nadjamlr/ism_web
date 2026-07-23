@@ -1,0 +1,56 @@
+/* Author: Nadja Müller */
+
+.sectionServiceItem {
+    display: flex;
+    width: 60%;
+    padding: 4rem 8rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 3rem;
+    width: 100%;
+    max-width: 60rem;
+    padding-bottom: 3rem;
+    border-bottom: 1.5px solid var(--color-secondary-100);
+}
+
+.index {
+    flex-shrink: 0;
+    font-size: 5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-primary-red);
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--color-primary-black);
+}
+
+.description {
+    color: var(--color-secondary-150);
+    max-width: 40rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sectionServiceItem {
+        padding: 2.5rem 2rem;
+    }
+
+    .content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

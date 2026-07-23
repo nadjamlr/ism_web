@@ -137,3 +137,15 @@
 .contactName {
     color: var(--color-primary-red);
 }
+
+.subheading h4,
+.imprintLink h4,
+.contactDetails a p {
+    transition: color 0.2s ease;
+}
+
+.subheading:hover h4,
+.imprintLink:hover h4,
+.contactDetails a:hover p {
+    color: var(--color-primary-red);
+}

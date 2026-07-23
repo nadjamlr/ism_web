@@ -64,6 +64,16 @@ export default async function ExposePage({params}
     ].filter(Boolean) as EckdatenItem[]
 
 
+    const floorPlanAttachment = immobilie.attachments?.attachment.find((att) =>
+      att.title.toLowerCase().includes("grundriss") || att.title.toLowerCase().includes("floorplan")
+    );
+    const floorPlanUrl = floorPlanAttachment?.urls?.[0]?.url?.[0];
+
+    // Bevorzugt den von der API gelieferten m²-Preis, berechnet ihn sonst selbst.
+    const pricePerSqm = immobilie.pricePerSqm ?? (immobilie.price?.value && immobilie.livingSpace
+      ? immobilie.price.value / immobilie.livingSpace
+      : undefined);
+
     const ausstattung = [
       immobilie.furnishingNote,
       immobilie.balcony ? "Balkon" : null,
@@ -87,6 +97,12 @@ export default async function ExposePage({params}
         gesamtmiete={immobilie.price.value}
         kaltmiete={immobilie.price.value}
         nk={immobilie.price.value}
+        address={immobilie.address}
+        floorPlan={floorPlanUrl}
+        immoscoutId={immobilie["@id"]}
+        pricePerSqm={pricePerSqm}
+        deposit={immobilie.deposit?.value}
+        parkingCost={immobilie.parkingSpacePrice?.value}
       />
 
       <SectionText

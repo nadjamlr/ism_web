@@ -17,7 +17,7 @@ export default function CardEckdaten ({title, info}: CardEckdatenProps) {
         <div className={styles.cardEckdaten}>
 
             <div className={styles.text}>
-                <h6>{title}</h6>
+                <h6>{iconEntry?.label ?? title}</h6>
                 <h5>{info}</h5>
             </div>
 

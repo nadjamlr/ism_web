@@ -7,8 +7,8 @@ import SectionHeader from "@/components/SectionHeader";
 import HeaderImage from "@/public/images/HomeHeaderImage.png";
 import SectionText from "@/components/SectionText";
 import SectionFormLinks from "@/components/SectionFormLinks";
-import SectionGridofThree from "@/components/SectionGridOfThree";
-import Services from "@/data/content/services.json"
+import SectionServiceItem from "@/components/SectionServiceItem";
+import Services from "@/data/content/services-verkauf.json"
 import ContactForm from "@/components/forms/contactForm";
 import SectionSlider from "@/components/SectionSlider";
 import { References } from "@/data/content/references";
@@ -21,19 +21,14 @@ export default function VerkaufPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="VERKAUFE"
-        line2="Immobilien" 
+        line1="VERKAUF"
+        line2="von Immobilien" 
         img={HeaderImage}
       />
 
       <SectionText
-        heading="Service"
+        heading="Unser Service"
         paragraph1="Bei Immoservice Müller unterstützen wir Sie umfassend und persönlich beim Verkauf Ihrer Immobilie – vom ersten Beratungsgespräch bis zum erfolgreichen Abschluss. Unser Ziel ist es, den Verkauf für Sie effizient, transparent und marktgerecht zu gestalten."
-      />
-
-      <SectionGridofThree
-        heading="Unsere Services"
-        data={dataServices}
       />
 
       <SectionSlider
@@ -41,6 +36,17 @@ export default function VerkaufPage() {
         cardType="reference"
         data={References["references"].referenceList.referenceElement}
       />
+
+      <section className="servicesSection">
+        {dataServices.map((service, index) => (
+          <SectionServiceItem
+            key={service.title}
+            index={index + 1}
+            title={service.title}
+            description={service.description}
+          />
+        ))}
+      </section>
 
       <SectionFormLinks
       />

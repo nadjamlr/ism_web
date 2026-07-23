@@ -50,8 +50,14 @@
 }
 
 .priceInfo {
+    display: flex;
+    justify-content: flex-end;
     width: 100%;
-    align-items: right;
+}
+
+.price {
+    color: var(--color-primary-red);
+    font-weight: 600;
 }
 
 .cardImmoSearch:hover .title {
@@ -67,9 +73,9 @@
 }
 
 .compact .cardImage {
-    width: 140px;
-    height: 105px;
-    aspect-ratio: unset;
+    width: 30%;
+    height: auto;
+    aspect-ratio: 16 / 10;
     flex-shrink: 0;
     border-radius: 8px;
 }

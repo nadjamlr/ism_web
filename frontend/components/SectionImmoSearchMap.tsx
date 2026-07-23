@@ -3,7 +3,7 @@
 
 'use client'
 
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import type { LatLngBounds } from 'leaflet'
 import { SectionImmoSearchProps } from '@/types/sectionImmoSearch'
 import styles from './SectionImmoSearchMap.module.css'
@@ -16,10 +16,15 @@ import { useImmoFilters } from '@/lib/useImmoFilters'
 import { filterImmobilien } from '@/lib/filterImmobilien'
 
 const immobilien: ImmobilienProps[] = ImmoScoutData['realestates.realEstates'].realEstateList.realEstateElement
+const VISIBLE_CARDS = 3
+const CARD_GAP_PX = 16 // entspricht .immobilien { gap: 1rem }
+const LIST_PADDING_PX = 48 // entspricht .immobilien { padding: 1.5rem ... } (oben + unten)
 
-export default function SectionImmoSearch({ immotype }: SectionImmoSearchProps) {
+export default function SectionImmoSearchMap({ immotype, viewToggle }: SectionImmoSearchProps) {
     const [selectedImmoId, setSelectedImmoId] = useState<string | null>(null)
     const [mapBounds, setMapBounds] = useState<LatLngBounds | null>(null)
+    const [sectionHeight, setSectionHeight] = useState<number | null>(null)
+    const firstCardRef = useRef<HTMLDivElement>(null)
     const { filters, updateFilter, clearFilter, clearAllFilters, hasActiveFilters } = useImmoFilters()
 
     const filteredImmobilien = useMemo(
@@ -35,6 +40,38 @@ export default function SectionImmoSearch({ immotype }: SectionImmoSearchProps) 
             mapBounds.contains([immo.address.geoCoordinates.latitude, immo.address.geoCoordinates.longitude])
         )
     }, [filteredImmobilien, mapBounds])
+
+    const hasVisibleCards = visibleImmobilien.length > 0
+
+    // Höhe von Karte + Liste an die tatsächlich gerenderte Höhe von 3 Karten koppeln
+    // (die Kartenhöhe ist durch aspect-ratio nicht fix, daher per ResizeObserver gemessen).
+    useEffect(() => {
+        const card = firstCardRef.current
+        if (!card) return
+
+        // Unterhalb des Breakpoints stapelt sich das Layout (siehe CSS) - dort greift
+        // die feste Höhe aus der Media Query statt der berechneten 3-Karten-Höhe.
+        const updateHeight = () => {
+            if (window.innerWidth <= 1024) {
+                setSectionHeight((prev) => (prev === null ? prev : null))
+                return
+            }
+            const next = card.offsetHeight * VISIBLE_CARDS + CARD_GAP_PX * (VISIBLE_CARDS - 1) + LIST_PADDING_PX
+            // Nur bei echter Änderung aktualisieren - verhindert eine Endlosschleife/Flackern,
+            // falls das Erscheinen/Verschwinden der Scrollbar die Kartenbreite (und damit über
+            // aspect-ratio die Höhe) minimal beeinflusst.
+            setSectionHeight((prev) => (prev !== null && Math.abs(prev - next) <= 1 ? prev : next))
+        }
+
+        updateHeight()
+        const observer = new ResizeObserver(updateHeight)
+        observer.observe(card)
+        window.addEventListener('resize', updateHeight)
+        return () => {
+            observer.disconnect()
+            window.removeEventListener('resize', updateHeight)
+        }
+    }, [hasVisibleCards])
 
     const handleMarkerClick = (id: string) => {
         setSelectedImmoId(id)
@@ -57,13 +94,21 @@ export default function SectionImmoSearch({ immotype }: SectionImmoSearchProps) 
                     clearAllFilters={clearAllFilters}
                     hasActiveFilters={hasActiveFilters}
                     resultCount={visibleImmobilien.length}
+                    viewToggle={viewToggle}
                 />
 
                 <div className={styles.immoSearchContent}>
-                    <div className={styles.immobilien}>
+                    <div
+                        className={styles.immobilien}
+                        style={sectionHeight ? { height: sectionHeight } : undefined}
+                    >
                         {visibleImmobilien.length > 0 ? (
-                            visibleImmobilien.map((immo) => (
-                                <div key={immo['@id']} id={`immo-${immo['@id']}`}>
+                            visibleImmobilien.map((immo, index) => (
+                                <div
+                                    key={immo['@id']}
+                                    id={`immo-${immo['@id']}`}
+                                    ref={index === 0 ? firstCardRef : undefined}
+                                >
                                     <CardImmoSearch
                                         immobilie={immo}
                                         isSelected={selectedImmoId === immo['@id']}
@@ -79,7 +124,10 @@ export default function SectionImmoSearch({ immotype }: SectionImmoSearchProps) 
                         )}
                     </div>
 
-                    <div className={styles.mapRight}>
+                    <div
+                        className={styles.mapRight}
+                        style={sectionHeight ? { height: sectionHeight } : undefined}
+                    >
                         <SearchMap
                             immobilien={filteredImmobilien}
                             onMarkerClick={handleMarkerClick}

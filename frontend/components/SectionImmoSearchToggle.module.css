@@ -1,33 +1,24 @@
 /* Author: Nadja Müller */
 
-.sectionFrame {
-    display: flex;
-    justify-content: flex-end;
-    background-color: var(--color-primary-white);
-    padding: 2rem 1rem 0;
-    width: 100%;
-}
-
 .toggle {
     display: flex;
-    gap: 0.5rem;
-    padding: 0.4rem;
-    background-color: var(--color-secondary-50);
+    gap: 0.4rem;
+    padding: 0.3rem;
+    background-color: var(--color-primary-white);
     border-radius: 40px;
 }
 
 .toggleButton {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: none;
-    border-radius: 40px;
+    border-radius: 50%;
     background-color: transparent;
     color: var(--color-secondary-150);
-    font-family: var(--font-redhat);
-    font-size: 0.9rem;
-    font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
 }

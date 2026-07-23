@@ -1,0 +1,32 @@
+{
+    "Services": [
+        {
+            "title": "Individuelle Verkaufsberatung und Immobilienbewertung",
+            "description": "Wir analysieren Ihre Immobilie hinsichtlich Ihres Marktwertes, besprechen Ihre Ziele und entwickeln eine individuelle Verkaufsstrategie."
+        },
+        {
+            "title": "Vermarktung",
+            "description": "Für einen erfolgreichen Verkauf setzen wir auf eine moderne und hochwertige Präsentation Ihrer Immobilie. Dazu gehören professionelle und realistische Fotos sowie ansprechende Exposés, die Ihre Immobilie von ihrer besten Seite zeigen."
+        },
+        {
+            "title": "Besichtigungen",
+            "description": "Wir koordinieren Besichtigungstermine und betreuen Interessenten persönlich vor Ort, um eine professionelle Präsentation Ihrer Immobilie zu gewährleisten."
+        },
+        {
+            "title": "Verhandlungsunterstützung",
+            "description": "Wir begleiten Sie bei Preisverhandlungen und helfen dabei, faire Konditionen für Käufer und Verkäufer zu erzielen."
+        },
+        {
+            "title": "Vorbereitung von Kaufverträgen",
+            "description": "Wir besorgen alle notwendigen Unterlagen und bereiten die Kaufverträge vor, sodass alle rechtlichen Schritte professionell und korrekt abgewickelt werden."
+        },
+        {
+            "title": "Abnahme und Übergabe der Immobilie",
+            "description": "Wir begleiten Sie zuverlässig bei der Abnahme und Übergabe. Dabei prüfen wir alle Details und klären offene Fragen, damit Sie Ihre Immobilie in einwandfreiem Zustand übergeben können."
+        },
+        {
+            "title": "Persönlicher Ansprechpartner",
+            "description": "Von der ersten Anfrage bis zur Schlüsselübergabe stehen wir Ihnen als feste Ansprechpartner persönlich und zuverlässig zur Seite."
+        }
+    ]
+}

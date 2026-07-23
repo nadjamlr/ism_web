@@ -1,6 +1,7 @@
 // Author: Nadja Müller
 // Header Component Page
 
+'use client'
 
 // Imports
 import { HeaderExposeProps } from '@/types/headerExpose';
@@ -10,12 +11,16 @@ import Button from './ui/Button';
 import DownloadIcon from '@/public/icons/download-button-icon-blk.svg'
 import FloorPlanIcon from '@/public/icons/floor-pla-button-icon-blk.png'
 import LocationIcon from '@/public/icons/location-button-icon-red.svg'
+import ImmoScoutLinkIcon from '@/public/icons/immoscout-link-icon-red.svg'
 
 
-export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, kaltmiete, nk, floorPlan}: HeaderExposeProps) {
+export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, kaltmiete, nk, pricePerSqm, deposit, parkingCost, floorPlan, immoscoutId, address}: HeaderExposeProps) {
 
     const imageSrcs: string[] = images.map(img => typeof img === 'string' ? img : img.src);
-        
+
+    const fullAddress = [address.street, address.houseNumber].filter(Boolean).join(' ') + `, ${address.postcode} ${address.city}`
+    const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`
+
 
     return (
         <section className={styles.sectionFrame}>   
@@ -32,39 +37,79 @@ export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, 
                     </div>
 
                     <div className={styles.detailBox}>
-                        <div className={styles.detailRow}>
-                            <div className={styles.detailHeading}>
-                                <h3>Gesamtmiete:</h3>
+                        <div className={styles.detailColumn}>
+                            <div className={styles.detailRow}>
+                                <div className={styles.detailHeading}>
+                                    <h3>Kaltmiete:</h3>
+                                </div>
+                                <h5>{kaltmiete} €</h5>
                             </div>
-                            <h5>{gesamtmiete} €</h5>
-                        </div>
-                        <div className={styles.detailRow}>
-                            <div className={styles.detailHeading}>
-                                <h3>Kaltmiete:</h3>
+                            <div className={styles.detailRow}>
+                                <div className={styles.detailHeading}>
+                                    <h3>Nebenkosten:</h3>
+                                </div>
+                                <h5>{nk} €</h5>
                             </div>
-                            <h5>{kaltmiete} €</h5>
-                        </div>
-                        <div className={styles.detailRow}>
-                            <div className={styles.detailHeading}>
-                                <h3>Nebenkosten:</h3>
+                            <div className={styles.detailRow}>
+                                <div className={styles.detailHeading}>
+                                    <h3>Gesamtmiete:</h3>
+                                </div>
+                                <h5>{gesamtmiete} €</h5>
                             </div>
-                            <h5>{nk} €</h5>
                         </div>
-                    </div>     
+
+                        {(pricePerSqm !== undefined || deposit !== undefined || parkingCost !== undefined) && (
+                            <div className={styles.detailColumn}>
+                                {pricePerSqm !== undefined && (
+                                    <div className={styles.detailRow}>
+                                        <div className={styles.detailHeading}>
+                                            <h3>Preis pro m²:</h3>
+                                        </div>
+                                        <h5>{pricePerSqm.toLocaleString('de-DE', { maximumFractionDigits: 2 })} €</h5>
+                                    </div>
+                                )}
+                                {deposit !== undefined && (
+                                    <div className={styles.detailRow}>
+                                        <div className={styles.detailHeading}>
+                                            <h3>Kaution:</h3>
+                                        </div>
+                                        <h5>{deposit.toLocaleString('de-DE')} €</h5>
+                                    </div>
+                                )}
+                                {parkingCost !== undefined && (
+                                    <div className={styles.detailRow}>
+                                        <div className={styles.detailHeading}>
+                                            <h3>Stellplatz:</h3>
+                                        </div>
+                                        <h5>{parkingCost.toLocaleString('de-DE')} €</h5>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
 
                     <div className={styles.iconLinks}>
                         <Button
                             icon={LocationIcon}
-                            externalLink='https://www.google.com/maps'
+                            externalLink={mapsLink}
                         />
-                        <Button
-                            icon={FloorPlanIcon}
-                            externalLink={floorPlan}
-                        />
+                        {floorPlan && (
+                            <Button
+                                icon={FloorPlanIcon}
+                                externalLink={floorPlan}
+                            />
+                        )}
                         <Button
                             icon={DownloadIcon}
+                            onClick={() => window.print()}
                         />
-                    </div>               
+                        {immoscoutId && (
+                            <Button
+                                icon={ImmoScoutLinkIcon}
+                                externalLink={`https://www.immobilienscout24.de/expose/${immoscoutId}#/`}
+                            />
+                        )}
+                    </div>
 
                 </div>
                 <div className={styles.imageWrapper}>

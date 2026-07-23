@@ -30,6 +30,15 @@ export const ImmoScoutData = {
             "marketingType": "RENT",
             "priceIntervalType": "MONTH"
           },
+          "deposit": {
+            "value": 7620,
+            "currency": "EUR"
+          },
+          "parkingSpacePrice": {
+            "value": 80,
+            "currency": "EUR"
+          },
+          "pricePerSqm": 24.19,
           "livingSpace": 105,
           "numberOfRooms": 3,
           "numberOfBedRooms": 2,
@@ -52,6 +61,11 @@ export const ImmoScoutData = {
                 "@id": "att1",
                 "title": "Wohnzimmer",
                 "urls": [{ "@scale": "SCALE_WHITE_LARGE", "url": ["/public/images/immo1.jpg"] }]
+              },
+              {
+                "@id": "att2",
+                "title": "Grundriss",
+                "urls": [{ "@scale": "SCALE_WHITE_LARGE", "url": ["/images/image01.jpg"] }]
               }
             ]
           },

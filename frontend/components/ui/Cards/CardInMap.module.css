@@ -52,6 +52,7 @@
 .price {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: var(--color-primary-red);
+    text-align: right;
     margin: 0;
 }

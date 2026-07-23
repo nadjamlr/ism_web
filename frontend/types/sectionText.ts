@@ -8,7 +8,7 @@ export type SectionTextProps = {
     contentIsImage?: boolean;
     imgPath?: string | StaticImageData;
     contentIsForms?: boolean;
-    formType?: "contact" | "bewertung";
+    formType?: "contact" | "bewertung" | "kauf";
     immoscoutId?: string;
     exposeLink?: string;
     buttonText1?: string;

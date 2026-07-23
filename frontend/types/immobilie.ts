@@ -32,7 +32,16 @@ export type ImmobilienProps = {
     value: number
     currency: string
   }
-  
+  deposit?: {
+    value: number
+    currency: string
+  }
+  parkingSpacePrice?: {
+    value: number
+    currency: string
+  }
+  pricePerSqm?: number
+
   // Flächen & Zimmer
   livingSpace?: number
   numberOfRooms?: number

@@ -49,31 +49,31 @@ export default function CardImmo({immobilie, onClick, isReference=false}: CardIm
                         <Image src="/icons/rooms-card-icon.png" alt="Zimmer" width={16} height={16} />
                         <span>{immobilie.numberOfRooms} Zimmer</span>
                    </div>
-                   <div className={styles.detail}>
+
+                   <div className={styles.priceInfo}>
                         <Image src="/icons/price-card-icon.svg" alt="Preis" width={16} height={16} />
-                        {isReference === false && (
-                            <div className={styles.priceInfo}>
+                        {isReference === false ? (
+                            <>
                                 {immobilie.price?.marketingType === "RENT" && (
                                     <span className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} € mntl.</span>
                                 )}
                                 {immobilie.price?.marketingType === "PURCHASE" && (
                                     <span className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} €</span>
                                 )}
-                            </div>)
-                        }
-                        {isReference === true && (
-                            <div className={styles.priceInfo}>
+                            </>
+                        ) : (
+                            <>
                                 {immobilie.price?.marketingType === "RENT" && (
-                                    <span className={styles.price}> Mietobjekt</span>
+                                    <span className={styles.price}>Mietobjekt</span>
                                 )}
                                 {immobilie.price?.marketingType === "PURCHASE" && (
-                                    <span className={styles.price}> Kaufobjekt</span>
+                                    <span className={styles.price}>Kaufobjekt</span>
                                 )}
-                            </div>
+                            </>
                         )}
-                   </div>
+                    </div>
                 </div>
-                
+
             </div>
             
         </div>

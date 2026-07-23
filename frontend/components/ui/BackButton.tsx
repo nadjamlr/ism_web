@@ -11,13 +11,15 @@ export default function BackButton() {
     const router = useRouter()
 
     return (
-        <button
-            type="button"
-            className={styles.backButton}
-            onClick={() => router.back()}
-        >
-            <ChevronLeftIcon width={18} height={18} />
-            Zurück
-        </button>
+        <div className={styles.sectionFrame}>
+            <button
+                type="button"
+                className={styles.backButton}
+                onClick={() => router.back()}
+            >
+                <ChevronLeftIcon width={18} height={18} />
+                Zurück
+            </button>
+        </div>
     )
 }

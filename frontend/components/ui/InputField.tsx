@@ -36,6 +36,9 @@ export default function InputField({ label, name, type = 'text', required, multi
         if (!isEmpty && type === 'tel' && !/^[\d\s\-+()]+$/.test(currentValue)) {
             return 'Bitte eine gültige Telefonnummer eingeben'
         }
+        if (!isEmpty && type === 'number' && isNaN(Number(currentValue))) {
+            return 'Bitte eine gültige Zahl eingeben'
+        }
         return ''
     }
 

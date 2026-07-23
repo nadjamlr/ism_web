@@ -40,6 +40,37 @@ export default function FilterDropdown({ label, type, value, onChange, onClear }
                 return (
                     <div className={styles.dropdownContent}>
                         <h4>Standort wählen</h4>
+                        <input
+                            type="text"
+                            placeholder="Ort eingeben und Enter drücken..."
+                            className={styles.locationInput}
+                            onKeyDown={(e) => {
+                                if (e.key !== 'Enter') return
+                                e.preventDefault()
+                                const input = e.currentTarget
+                                const val = input.value.trim()
+                                if (val && !value.includes(val)) {
+                                    onChange([...value, val])
+                                }
+                                input.value = ''
+                            }}
+                        />
+                        {value.length > 0 && (
+                            <div className={styles.locationTags}>
+                                {value.map((loc: string) => (
+                                    <span key={loc} className={styles.locationTag}>
+                                        {loc}
+                                        <button
+                                            type="button"
+                                            onClick={() => onChange(value.filter((v: string) => v !== loc))}
+                                            aria-label={`${loc} entfernen`}
+                                        >
+                                            ✕
+                                        </button>
+                                    </span>
+                                ))}
+                            </div>
+                        )}
                         {['München', 'Vaterstetten', 'Markt Schwaben', 'Zorneding', 'Haidhausen', 'Bogenhausen'].map(loc => (
                             <label key={loc} className={styles.checkbox}>
                                 <input
@@ -179,13 +210,17 @@ export default function FilterDropdown({ label, type, value, onChange, onClear }
 
     return (
         <div className={styles.filterDropdown} ref={dropdownRef}>
-            <button 
-                className={`${styles.filterButton} ${isActive() ? styles.active : ''}`}
-                onClick={() => setIsOpen(!isOpen)}
-            >
-                <span>{label}</span>
+            <div className={`${styles.filterButton} ${isActive() ? styles.active : ''}`}>
+                <button
+                    type="button"
+                    className={styles.filterButtonMain}
+                    onClick={() => setIsOpen(!isOpen)}
+                >
+                    <span>{label}</span>
+                </button>
                 {isActive() && (
-                    <button 
+                    <button
+                        type="button"
                         className={styles.clearButton}
                         onClick={(e) => {
                             e.stopPropagation()
@@ -195,7 +230,7 @@ export default function FilterDropdown({ label, type, value, onChange, onClear }
                         ✕
                     </button>
                 )}
-            </button>
+            </div>
 
             {isOpen && (
                 <div className={styles.dropdown}>

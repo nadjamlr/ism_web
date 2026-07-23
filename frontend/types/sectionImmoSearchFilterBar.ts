@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ImmoFilters } from "./immoFilters";
 
 export type SectionImmoSearchFilterBarProps = {
@@ -7,4 +8,5 @@ export type SectionImmoSearchFilterBarProps = {
     clearAllFilters: () => void;
     hasActiveFilters: boolean;
     resultCount: number;
+    viewToggle?: ReactNode;
 };
