@@ -10,9 +10,13 @@
   
   /* Secondary Colors */
   --color-secondary-50: #F4F4F4; /*#EBEBEB*/
-  --color-secondary-100: #CFCFCF; 
+  --color-secondary-100: #CFCFCF;
   --color-secondary-150: #6A6A6A;
   --color-secondary-200: #383838;
+
+  /* Text Colors */
+  --color-text-primary: var(--color-primary-black);
+  --color-text-secondary: var(--color-secondary-150);
 }
 
 @theme inline {

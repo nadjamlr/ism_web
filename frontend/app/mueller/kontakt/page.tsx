@@ -13,7 +13,7 @@ export default function KontaktPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="Kontakt"
+        line1="KONTAKT"
         line2="Informationen" 
         img={HeaderImage}
       />

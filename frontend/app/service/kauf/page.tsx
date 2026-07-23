@@ -15,8 +15,8 @@ export default function VerkaufPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="Kaufe"
-        line2="eine immobilien" 
+        line1="KAUFE"
+        line2="Immobilien" 
         img={HeaderImage}
       />
 

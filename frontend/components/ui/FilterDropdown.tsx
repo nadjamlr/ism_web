@@ -29,7 +29,7 @@ export default function FilterDropdown({ label, type, value, onChange, onClear }
     // Prüfe ob Filter aktiv ist
     const isActive = () => {
         if (type === 'location') return value.length > 0
-        if (type === 'features') return value.balcony !== null || value.garden !== null
+        if (type === 'features') return Object.values(value).some((v) => v !== null)
         if (Array.isArray(value)) return value[0] !== null || value[1] !== null
         return value !== null
     }
@@ -155,22 +155,23 @@ export default function FilterDropdown({ label, type, value, onChange, onClear }
                 return (
                     <div className={styles.dropdownContent}>
                         <h4>Ausstattung</h4>
-                        <label className={styles.checkbox}>
-                            <input
-                                type="checkbox"
-                                checked={value.balcony === true}
-                                onChange={(e) => onChange({ ...value, balcony: e.target.checked ? true : null })}
-                            />
-                            <span>Balkon</span>
-                        </label>
-                        <label className={styles.checkbox}>
-                            <input
-                                type="checkbox"
-                                checked={value.garden === true}
-                                onChange={(e) => onChange({ ...value, garden: e.target.checked ? true : null })}
-                            />
-                            <span>Garten</span>
-                        </label>
+                        {[
+                            { key: 'balcony', label: 'Balkon' },
+                            { key: 'garden', label: 'Garten' },
+                            { key: 'parking', label: 'Stellplatz' },
+                            { key: 'lift', label: 'Aufzug' },
+                            { key: 'cellar', label: 'Keller' },
+                            { key: 'guestToilet', label: 'Gäste-WC' },
+                        ].map(({ key, label: featureLabel }) => (
+                            <label key={key} className={styles.checkbox}>
+                                <input
+                                    type="checkbox"
+                                    checked={value[key] === true}
+                                    onChange={(e) => onChange({ ...value, [key]: e.target.checked ? true : null })}
+                                />
+                                <span>{featureLabel}</span>
+                            </label>
+                        ))}
                     </div>
                 )
         }

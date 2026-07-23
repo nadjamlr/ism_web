@@ -71,7 +71,6 @@
 
 .sliderWrapper {
     position: relative;
-    overflow: hidden;
     width: 100%;
 }
 
@@ -104,7 +103,12 @@
     -ms-overflow-style: none; /* IE/Edge */
     cursor: grab;
     user-select: none;
-    padding: 1rem 1rem 0;
+    padding: 1rem;
+    /* Padding gibt dem Card-Dropshadow Platz, ohne von overflow-y (durch
+       overflow-x: scroll erzwungen auto) abgeschnitten zu werden. Negativer
+       margin gleicht das zusätzliche Bottom-Padding aus, damit die Karten
+       weiterhin bündig mit der Heading-Unterkante abschließen. */
+    margin-bottom: -1rem;
     width: 100%;
 }
 
@@ -120,12 +124,6 @@
 .card {
     flex: 0 0 calc(50% - 1rem);
     min-width: calc(50% - 1rem);
-    transition: flex 0.6s ease, min-width 0.6s ease;
-}
-
-.card.cardExpanded {
-    flex: 0 0 calc(45% - 1rem);
-    min-width: calc(45% - 1rem);
 }
 
 /* Indicator Dots */

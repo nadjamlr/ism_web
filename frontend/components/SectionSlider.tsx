@@ -133,6 +133,30 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         }
     }, [isExpanded])
 
+    // Exakte Position einer Karte (statt Durchschnittsbreite über scrollWidth/data.length,
+    // die bei unterschiedlich breiten Karten - z.B. durch cardExpanded - ungenau wird)
+    const getCardOffset = (index: number): number => {
+        const slider = sliderRef.current
+        const card = slider?.children[index] as HTMLElement | undefined
+        return card?.offsetLeft ?? 0
+    }
+
+    const getNearestCardIndex = (scrollPosition: number): number => {
+        const slider = sliderRef.current
+        if (!slider) return 0
+
+        let closestIndex = 0
+        let closestDistance = Infinity
+        for (let i = 0; i < slider.children.length; i++) {
+            const distance = Math.abs(getCardOffset(i) - scrollPosition)
+            if (distance < closestDistance) {
+                closestDistance = distance
+                closestIndex = i
+            }
+        }
+        return closestIndex
+    }
+
     const goToPrevious = () => {
         setCurrentIndex(prev => Math.max(0, prev - 1))
     }
@@ -162,8 +186,7 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         setIsDragging(false)
 
         // Snap to nearest card after drag
-        const cardWidth = sliderRef.current.scrollWidth / data.length
-        const newIndex = Math.round(sliderRef.current.scrollLeft / cardWidth)
+        const newIndex = getNearestCardIndex(sliderRef.current.scrollLeft)
         const clampedIndex = Math.max(0, Math.min(maxIndex, newIndex))
         setCurrentIndex(clampedIndex)
     }
@@ -192,8 +215,7 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         if (!sliderRef.current) return
 
         // Snap to nearest card after swipe
-        const cardWidth = sliderRef.current.scrollWidth / data.length
-        const newIndex = Math.round(sliderRef.current.scrollLeft / cardWidth)
+        const newIndex = getNearestCardIndex(sliderRef.current.scrollLeft)
         const clampedIndex = Math.max(0, Math.min(maxIndex, newIndex))
         setCurrentIndex(clampedIndex)
     }
@@ -207,8 +229,7 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         const handleScroll = () => {
             clearTimeout(scrollTimeout)
             scrollTimeout = setTimeout(() => {
-                const cardWidth = slider.scrollWidth / data.length
-                const newIndex = Math.round(slider.scrollLeft / cardWidth)
+                const newIndex = getNearestCardIndex(slider.scrollLeft)
                 const clampedIndex = Math.max(0, Math.min(maxIndex, newIndex))
                 setCurrentIndex(clampedIndex)
             }, 100)
@@ -224,12 +245,18 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
     // Scroll to index
     useEffect(() => {
         if (!sliderRef.current) return
-        const cardWidth = sliderRef.current.scrollWidth / data.length
-        sliderRef.current.scrollTo({
-            left: currentIndex * cardWidth,
-            behavior: 'smooth'
+
+        // Auf den nächsten Frame warten, damit eine gleichzeitige Breitenänderung
+        // der Karten (cardExpanded) bereits im Layout angekommen ist.
+        const frame = requestAnimationFrame(() => {
+            sliderRef.current?.scrollTo({
+                left: getCardOffset(currentIndex),
+                behavior: 'smooth'
+            })
         })
-    }, [currentIndex, data.length])
+
+        return () => cancelAnimationFrame(frame)
+    }, [currentIndex])
 
     return (
         <section className={styles.sectionFrame} ref={sectionRef}>
@@ -277,7 +304,7 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
                             onTouchEnd={handleTouchEnd}
                         > 
                             {data.map((item, index) => (
-                                <div className={`${styles.card} ${isExpanded ? styles.cardExpanded : ''}`} key={index}>
+                                <div className={styles.card} key={index}>
                                     {cardType === 'immobilie' && (
                                         <CardImmo immobilie={item as ImmobilienProps} onClick={() => router.push(`/immobilien/${(item as ImmobilienProps)["@id"]}`)} />
                                     )}

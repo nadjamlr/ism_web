@@ -1,0 +1,110 @@
+.cardImmoSearch {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-radius: 16px;
+    background-color: var(--color-primary-white);
+    padding: 0.8rem;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cardImmoSearch:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cardImmoSearch.selected {
+    border-color: var(--color-primary-red);
+}
+
+.cardImage {
+    position: relative;
+    height: 100%;
+    width: 25%;
+    aspect-ratio: 16 / 10;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.details {
+    gap: 2.5rem;
+    padding: 0.5rem 0;
+}
+
+.detail {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.priceInfo {
+    width: 100%;
+    align-items: right;
+}
+
+.cardImmoSearch:hover .title {
+    color: var(--color-primary-red);
+}
+
+/* Compact variant (used in the map/list view): image and text side by side */
+.cardImmoSearch.compact {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem;
+}
+
+.compact .cardImage {
+    width: 140px;
+    height: 105px;
+    aspect-ratio: unset;
+    flex-shrink: 0;
+    border-radius: 8px;
+}
+
+.compact .info {
+    flex: 1;
+    min-width: 0;
+    gap: 0.2rem;
+}
+
+.compact .title {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compact .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 0.75rem;
+    padding: 0.15rem 0;
+}
+
+.compact .detail {
+    min-width: 0;
+}
+
+.compact .detail span {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compact .price {
+    font-size: 0.85rem;
+}

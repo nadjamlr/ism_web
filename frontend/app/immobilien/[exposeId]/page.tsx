@@ -11,6 +11,7 @@ import { ImmobilienProps } from "@/types/immobilie";
 import { notFound } from "next/navigation";
 import Eckdaten from "@/components/ui/Eckdaten";
 import SearchMap from "@/components/ui/SearchMap";
+import BackButton from "@/components/ui/BackButton";
 import { EckdatenItem } from "@/types/eckdaten";
 
 
@@ -77,6 +78,8 @@ export default async function ExposePage({params}
   return (
     <main className="main">
 
+      <BackButton />
+
       <SectionHeaderExpose
         line1={immobilie.title}
         line2={immobilie.address.city}
@@ -128,7 +131,9 @@ export default async function ExposePage({params}
         paragraph1="Haben Sie Interesse an einer unserer Immobilien? Nutzen Sie einfach das Kontaktformular, und wir melden uns schnellstmöglich persönlich bei Ihnen. Wir freuen uns auf Ihre Nachricht."
         paragraph2="Kontakt"
         buttonText1="Mail"
+        buttonLink1="mailto:info@ism-mueller.de"
         buttonText2="Telefon"
+        buttonLink2="tel:+49 89 90 89 96 96"
         contentIsForms={true}
         formType="contact"
         immoscoutId={immobilie["@id"]}

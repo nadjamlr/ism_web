@@ -10,7 +10,7 @@
 
 .header {
     display: flex;
-    height: 90vh;
+    height: 85vh;
     width: 100%;
     overflow-x: clip;
     align-items: end;

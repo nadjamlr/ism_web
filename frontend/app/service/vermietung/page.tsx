@@ -17,8 +17,8 @@ export default function VermietungPage() {
     <main className="main">
 
       <SectionHeader 
-        line1="Vermiete"
-        line2="deine Immobilie" 
+        line1="VERMIETE"
+        line2="Immobilien" 
         img={HeaderImage}
       />
 
