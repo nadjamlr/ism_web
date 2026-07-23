@@ -1,7 +1,8 @@
 /* Author: Nadja Müller */
 
 .sectionSlider {
-    width: 100%;
+    width: auto;
+    margin: 0 1rem;
     border-radius: 40px;
     padding: 4rem;
     overflow: hidden;
@@ -20,7 +21,6 @@
     align-items: left;
     width: 30%;
     flex-shrink: 0;
-    overflow: hidden;
 }
 
 .title {

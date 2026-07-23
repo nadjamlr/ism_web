@@ -41,9 +41,6 @@ export default function Home() {
 
       <SectionNumbers />
 
-      <SectionFormLinks
-      />
-
       <SectionText
         heading="Über uns"
         paragraph1="Als professionelles Familienunternehmen steht Immoservice Müller seit über 25 Jahren für persönliche Betreuung, Vertrauen und fundierte Marktkenntnis in und um München. Wir begleiten unsere Kundinnen und Kunden zuverlässig bei der Vermietung, dem Verkauf und dem Kauf von Immobilien. Dabei legen wir großen Wert auf individuelle Beratung und eine transparente Abwicklung. Durch unsere regionale Verwurzelung, langjährige Erfahrung und unser persönliches Engagement sorgen wir dafür, dass Ihre Immobilie in den besten Händen ist."
@@ -69,6 +66,9 @@ export default function Home() {
         buttonLink2="tel:+491712828009"
         contentIsForms={true}
         formType="contact"
+      />
+
+      <SectionFormLinks
       />
       
     </main>
