@@ -42,6 +42,10 @@
     align-items: left;
 }
 
+.paragraph1 {
+    white-space: pre-line;
+}
+
 .paragraph2 {
     font-weight: 600;
     font-size: 120%;
@@ -53,4 +57,48 @@
     flex-direction: row;
     gap: 1rem;
     width: 50%;
+}
+
+@media (max-width: 1024px) {
+    .sectionText {
+        gap: 4rem;
+        padding: 4rem;
+    }
+
+    .paragraphs {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .sectionText {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2.5rem;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .contentLeft {
+        width: 100%;
+    }
+
+    .image {
+        height: 18rem;
+        margin-top: 0;
+    }
+
+    .textRight {
+        width: 100%;
+    }
+
+    .paragraphs {
+        width: 100%;
+    }
+
+    .buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
 }

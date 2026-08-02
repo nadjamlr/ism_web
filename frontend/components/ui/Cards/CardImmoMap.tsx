@@ -54,7 +54,7 @@ export default function CardImmoSearch({ immobilie, isSelected = false, compact 
 
                 <div className={styles.priceInfo}>
                     {immobilie.price?.marketingType === "RENT" && (
-                        <p className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} € / Monat</p>
+                        <p className={styles.price}>{(immobilie.calculatedPrice?.value ?? immobilie.price?.value)?.toLocaleString('de-DE') || "Auf Anfrage"} € / Monat</p>
                     )}
                     {immobilie.price?.marketingType === "PURCHASE" && (
                         <p className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} €</p>

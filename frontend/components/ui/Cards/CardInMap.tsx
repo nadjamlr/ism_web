@@ -38,7 +38,7 @@ export default function CardInMap({ immobilie }: CardInMapProps) {
                         <span>{immobilie.numberOfBathRooms}</span>
                     </div>
                 </div>
-                <p className={styles.price}>{immobilie.price?.value || 'Preis auf Anfrage'} €</p>
+                <p className={styles.price}>{immobilie.calculatedPrice?.value ?? immobilie.price?.value ?? 'Preis auf Anfrage'} €</p>
             </div>
             
         

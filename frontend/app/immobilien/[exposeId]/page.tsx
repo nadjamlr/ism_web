@@ -4,14 +4,13 @@
 
 // Imports
 import SectionHeaderExpose from "@/components/SectionHeaderExpose";
-import { ImmoScoutData } from "@/data/content/immoscout-data";
+import { immoscoutService } from "@/services/immoscout.service";
 import SectionSlider from "@/components/SectionSlider";
 import SectionText from "@/components/SectionText";
 import { ImmobilienProps } from "@/types/immobilie";
 import { notFound } from "next/navigation";
 import Eckdaten from "@/components/ui/Eckdaten";
 import SearchMap from "@/components/ui/SearchMap";
-import BackButton from "@/components/ui/BackButton";
 import { EckdatenItem } from "@/types/eckdaten";
 
 
@@ -22,7 +21,7 @@ export default async function ExposePage({params}
 
     const exposeId = (await params).exposeId;
 
-    const allImmobilien = ImmoScoutData["realestates.realEstates"].realEstateList.realEstateElement;
+    const allImmobilien = await immoscoutService.getProperties();
 
     const immobilie = allImmobilien.find(
       (item: ImmobilienProps) => item["@id"] === exposeId
@@ -31,6 +30,15 @@ export default async function ExposePage({params}
     if (!immobilie) {
       notFound();
     }
+
+    const detail = await immoscoutService.getPropertyDetail(exposeId);
+    const attachments = await immoscoutService.getAttachments(exposeId);
+
+    const galleryImages = attachments.length > 0
+      ? attachments.filter((att) => !att.isFloorplan).map((att) => att.url)
+      : immobilie.titlePicture?.urls[0]?.url ?? [];
+
+    const floorPlanUrl = attachments.find((att) => att.isFloorplan)?.url;
 
     const weitereImmobilien = allImmobilien.filter(
       (item: ImmobilienProps) => item["@id"] !== exposeId
@@ -42,12 +50,31 @@ export default async function ExposePage({params}
         : `${immobilie.price.value.toLocaleString("de-DE")} €`
       : "Auf Anfrage";
 
+    // Wohnfläche, Zimmerzahl und Preis liefert schon die Listen-Ansicht -
+    // Schlafzimmer, Badezimmer, Grundstück, Ausstattung usw. kommen nur aus
+    // der Einzelabfrage (`detail`).
+    const numberOfBedRooms = detail?.numberOfBedRooms ?? immobilie.numberOfBedRooms;
+    const numberOfBathRooms = detail?.numberOfBathRooms ?? immobilie.numberOfBathRooms;
+    const plotArea = detail?.plotArea ?? immobilie.plotArea;
+    const balcony = detail?.balcony ?? immobilie.balcony;
+    const garden = detail?.garden ?? immobilie.garden;
+    const lift = detail?.lift ?? immobilie.lift;
+    const cellar = detail?.cellar ?? immobilie.cellar;
+    const guestToilet = detail?.guestToilet ?? immobilie.guestToilet;
+    const parkingSpaceType = detail?.parkingSpaceType ?? immobilie.parkingSpaceType;
+    const energyEfficiencyClass = detail?.energyEfficiencyClass ?? immobilie.energyPerformanceCertificate?.energyEfficiencyClass;
+    const thermalCharacteristic = detail?.thermalCharacteristic ?? immobilie.energyPerformanceCertificate?.thermalCharacteristic;
+    const descriptionNote = detail?.descriptionNote ?? immobilie.descriptionNote;
+    const furnishingNote = detail?.furnishingNote ?? immobilie.furnishingNote;
+    const locationNote = detail?.locationNote ?? immobilie.locationNote;
+    const otherNote = detail?.otherNote ?? immobilie.otherNote;
+
     const eckdaten = [
       immobilie.livingSpace ? `Wohnfläche: ${immobilie.livingSpace} m²` : null,
-      immobilie.plotArea ? `Grundstück: ${immobilie.plotArea} m²` : null,
+      plotArea ? `Grundstück: ${plotArea} m²` : null,
       immobilie.numberOfRooms ? `Zimmer: ${immobilie.numberOfRooms}` : null,
-      immobilie.numberOfBedRooms ? `Schlafzimmer: ${immobilie.numberOfBedRooms}` : null,
-      immobilie.numberOfBathRooms ? `Badezimmer: ${immobilie.numberOfBathRooms}` : null,
+      numberOfBedRooms ? `Schlafzimmer: ${numberOfBedRooms}` : null,
+      numberOfBathRooms ? `Badezimmer: ${numberOfBathRooms}` : null,
       `Preis: ${priceDisplay}`,
       immobilie.address.street ? `Adresse: ${immobilie.address.street} ${immobilie.address.houseNumber || ""}, ${immobilie.address.postcode} ${immobilie.address.city}` : `Ort: ${immobilie.address.postcode} ${immobilie.address.city}`,
     ].filter(Boolean).join("\n");
@@ -55,19 +82,14 @@ export default async function ExposePage({params}
     const eckdatenCardDetails = [
       immobilie.livingSpace ? { title: "size", info: `${immobilie.livingSpace} m²` } : null,
       immobilie.numberOfRooms ? { title: "rooms", info: `${immobilie.numberOfRooms}` } : null,
-      immobilie.numberOfBedRooms ? { title: "bedrooms", info: `${immobilie.numberOfBedRooms}` } : null,
-      immobilie.numberOfBathRooms ? { title: "bathrooms", info: `${immobilie.numberOfBathRooms}` } : null,
-      immobilie.balcony || immobilie.garden ? { title: "outdoor", info: [immobilie.balcony && "Balkon", immobilie.garden && "Garten"].filter(Boolean).join(", ") } : null,
-      immobilie.parkingSpaceType && immobilie.parkingSpaceType !== "NONE" ? { title: "parking", info: immobilie.parkingSpaceType } : null,
-      immobilie.energyPerformanceCertificate?.energyEfficiencyClass ? { title: "energyclass", info: immobilie.energyPerformanceCertificate.energyEfficiencyClass } : null,
-      immobilie.energyPerformanceCertificate?.thermalCharacteristic ? { title: "energyconsumption", info: `${immobilie.energyPerformanceCertificate.thermalCharacteristic} kWh/(m²·a)` } : null,
+      numberOfBedRooms ? { title: "bedrooms", info: `${numberOfBedRooms}` } : null,
+      numberOfBathRooms ? { title: "bathrooms", info: `${numberOfBathRooms}` } : null,
+      balcony || garden ? { title: "outdoor", info: [balcony && "Balkon", garden && "Garten"].filter(Boolean).join(", ") } : null,
+      parkingSpaceType && parkingSpaceType !== "NONE" ? { title: "parking", info: parkingSpaceType } : null,
+      energyEfficiencyClass ? { title: "energyclass", info: energyEfficiencyClass } : null,
+      thermalCharacteristic ? { title: "energyconsumption", info: `${thermalCharacteristic} kWh/(m²·a)` } : null,
     ].filter(Boolean) as EckdatenItem[]
 
-
-    const floorPlanAttachment = immobilie.attachments?.attachment.find((att) =>
-      att.title.toLowerCase().includes("grundriss") || att.title.toLowerCase().includes("floorplan")
-    );
-    const floorPlanUrl = floorPlanAttachment?.urls?.[0]?.url?.[0];
 
     // Bevorzugt den von der API gelieferten m²-Preis, berechnet ihn sonst selbst.
     const pricePerSqm = immobilie.pricePerSqm ?? (immobilie.price?.value && immobilie.livingSpace
@@ -75,34 +97,36 @@ export default async function ExposePage({params}
       : undefined);
 
     const ausstattung = [
-      immobilie.furnishingNote,
-      immobilie.balcony ? "Balkon" : null,
-      immobilie.garden ? "Garten" : null,
-      immobilie.lift ? "Aufzug" : null,
-      immobilie.cellar ? "Keller" : null,
-      immobilie.guestToilet ? "Gäste-WC" : null,
-      immobilie.parkingSpaceType && immobilie.parkingSpaceType !== "NONE" ? `Stellplatz: ${immobilie.parkingSpaceType}` : null,
-      immobilie.energyPerformanceCertificate?.energyEfficiencyClass ? `Energieeffizienzklasse: ${immobilie.energyPerformanceCertificate.energyEfficiencyClass}` : null,
+      furnishingNote,
+      balcony ? "Balkon" : null,
+      garden ? "Garten" : null,
+      lift ? "Aufzug" : null,
+      cellar ? "Keller" : null,
+      guestToilet ? "Gäste-WC" : null,
+      parkingSpaceType && parkingSpaceType !== "NONE" ? `Stellplatz: ${parkingSpaceType}` : null,
+      energyEfficiencyClass ? `Energieeffizienzklasse: ${energyEfficiencyClass}` : null,
     ].filter(Boolean).join("\n");
+
+    const immobilieMitKoordinaten = detail?.geoCoordinates
+      ? { ...immobilie, address: { ...immobilie.address, geoCoordinates: detail.geoCoordinates } }
+      : immobilie;
 
   return (
     <main className="main">
 
-      <BackButton />
-
       <SectionHeaderExpose
         line1={immobilie.title}
         line2={immobilie.address.city}
-        images={immobilie.titlePicture?.urls[0]?.url}
-        gesamtmiete={immobilie.price.value}
-        kaltmiete={immobilie.price.value}
-        nk={immobilie.price.value}
+        images={galleryImages}
+        gesamtmiete={detail?.gesamtmiete ?? immobilie.price?.value ?? 0}
+        kaltmiete={detail?.kaltmiete ?? immobilie.price?.value ?? 0}
+        nk={detail?.nebenkosten ?? 0}
         address={immobilie.address}
         floorPlan={floorPlanUrl}
         immoscoutId={immobilie["@id"]}
         pricePerSqm={pricePerSqm}
         deposit={immobilie.deposit?.value}
-        parkingCost={immobilie.parkingSpacePrice?.value}
+        parkingCost={detail?.parkingSpacePrice ?? immobilie.parkingSpacePrice?.value}
       />
 
       <SectionText
@@ -111,20 +135,12 @@ export default async function ExposePage({params}
         contentLeft={<Eckdaten eckdatenList={eckdatenCardDetails} />}
       />
 
-      {immobilie.descriptionNote && (
+      {descriptionNote && (
         <SectionText
           heading="Beschreibung"
-          paragraph1={immobilie.descriptionNote}
+          paragraph1={descriptionNote}
           contentIsImage={true}
-          imgPath={immobilie.titlePicture?.urls?.[0]?.url?.[0]}
-        />
-      )}
-
-      {immobilie.locationNote && (
-        <SectionText
-          heading="Lage"
-          paragraph1={immobilie.locationNote}
-          contentLeft={<SearchMap immobilien={[immobilie]} />}
+          imgPath={galleryImages[0]}
         />
       )}
 
@@ -135,10 +151,18 @@ export default async function ExposePage({params}
         />
       )}
 
-      {immobilie.otherNote && (
+      {locationNote && (
+        <SectionText
+          heading="Lage"
+          paragraph1={locationNote}
+          contentLeft={<SearchMap immobilien={[immobilieMitKoordinaten]} />}
+        />
+      )}
+
+      {otherNote && (
         <SectionText
           heading="Sonstiges"
-          paragraph1={immobilie.otherNote}
+          paragraph1={otherNote}
         />
       )}
 

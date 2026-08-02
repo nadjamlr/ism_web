@@ -8,6 +8,7 @@ import { HeaderExposeProps } from '@/types/headerExpose';
 import styles from './SectionHeaderExpose.module.css'
 import ImageSlider from './ui/ImageSlider';
 import Button from './ui/Button';
+import BackButton from './ui/BackButton';
 import DownloadIcon from '@/public/icons/download-button-icon-blk.svg'
 import FloorPlanIcon from '@/public/icons/floor-pla-button-icon-blk.png'
 import LocationIcon from '@/public/icons/location-button-icon-red.svg'
@@ -23,8 +24,12 @@ export default function SectionHeaderExpose({line1, line2, images, gesamtmiete, 
 
 
     return (
-        <section className={styles.sectionFrame}>   
+        <section className={styles.sectionFrame}>
             <div className={styles.headerExpose}>
+                <div className={styles.backButtonOverlay}>
+                    <BackButton />
+                </div>
+
                 <div className={styles.textbox}>
 
                     <div className={styles.headingBox}>

@@ -9,20 +9,16 @@ import { SectionImmoSearch2Props } from '@/types/sectionImmoSearch2'
 import styles from './SectionImmoSearchRaster.module.css'
 import CardImmo from './ui/Cards/CardImmo'
 import SectionImmoSearchFilterBar from './SectionImmoSearchFilterBar'
-import { ImmobilienProps } from '@/types/immobilie'
-import { ImmoScoutData } from '@/data/content/immoscout-data'
 import { useImmoFilters } from '@/lib/useImmoFilters'
 import { filterImmobilien } from '@/lib/filterImmobilien'
 
-const immobilien: ImmobilienProps[] = ImmoScoutData['realestates.realEstates'].realEstateList.realEstateElement
-
-export default function SectionImmoSearchRaster({ immotype, viewToggle }: SectionImmoSearch2Props) {
+export default function SectionImmoSearchRaster({ immotype, immobilien, viewToggle }: SectionImmoSearch2Props) {
     const router = useRouter()
     const { filters, updateFilter, clearFilter, clearAllFilters, hasActiveFilters } = useImmoFilters()
 
     const filteredImmobilien = useMemo(
         () => filterImmobilien(immobilien, immotype, filters),
-        [immotype, filters]
+        [immobilien, immotype, filters]
     )
 
     return (

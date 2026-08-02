@@ -55,7 +55,7 @@ export default function CardImmo({immobilie, onClick, isReference=false}: CardIm
                         {isReference === false ? (
                             <>
                                 {immobilie.price?.marketingType === "RENT" && (
-                                    <span className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} € mntl.</span>
+                                    <span className={styles.price}>{(immobilie.calculatedPrice?.value ?? immobilie.price?.value)?.toLocaleString('de-DE') || "Auf Anfrage"} € mntl.</span>
                                 )}
                                 {immobilie.price?.marketingType === "PURCHASE" && (
                                     <span className={styles.price}>{immobilie.price?.value?.toLocaleString('de-DE') || "Auf Anfrage"} €</span>

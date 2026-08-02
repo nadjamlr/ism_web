@@ -16,12 +16,18 @@ import LogoImage from '@/public/images/Logo.png'
 
 export default function Header({}: HeaderNavProps) {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
     const pathname = usePathname()
     const indicatorRef = useRef<HTMLDivElement>(null)
     const dropdownRefs = useRef<(HTMLDivElement | null)[]>([])
     const logoRef = useRef<HTMLAnchorElement>(null)
     const navContainerRef = useRef<HTMLDivElement>(null)
-    
+
+    // Menü beim Seitenwechsel schließen
+    useEffect(() => {
+        setIsMobileMenuOpen(false)
+    }, [pathname])
+
     // Finde aktiven Index basierend auf URL (-1 = Logo/Home, 0+ = Dropdowns)
     const getActiveIndex = () => {
         if (pathname === '/') return -1 // Homepage = Logo aktiv
@@ -96,7 +102,19 @@ export default function Header({}: HeaderNavProps) {
                         />
                     </Link>
                     
-                    <div className={styles.dropdowns}>
+                    <button
+                        type="button"
+                        className={styles.menuToggle}
+                        aria-label={isMobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
+                        aria-expanded={isMobileMenuOpen}
+                        onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                    >
+                        <span className={`${styles.menuToggleBar} ${isMobileMenuOpen ? styles.menuToggleBarOpen : ''}`} />
+                        <span className={`${styles.menuToggleBar} ${isMobileMenuOpen ? styles.menuToggleBarOpen : ''}`} />
+                        <span className={`${styles.menuToggleBar} ${isMobileMenuOpen ? styles.menuToggleBarOpen : ''}`} />
+                    </button>
+
+                    <div className={`${styles.dropdowns} ${isMobileMenuOpen ? styles.dropdownsOpen : ''}`}>
                         {Object.values(navHeadings).map((item, index) => (
                             <div
                                 key={index}
@@ -104,8 +122,8 @@ export default function Header({}: HeaderNavProps) {
                                 onMouseEnter={() => setHoveredIndex(index)}
                                 onMouseLeave={() => setHoveredIndex(null)}
                             >
-                                <DropdownNav 
-                                    heading={item.heading} 
+                                <DropdownNav
+                                    heading={item.heading}
                                     subheadings={item.subheadings}
                                     isActive={activeIndex === index}
                                 />

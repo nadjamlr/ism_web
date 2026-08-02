@@ -60,6 +60,30 @@ h2 {
   height: 6rem;
 }
 
+/* Responsive Schriftgrößen - h1/h2 sind auf Desktop-Breite ausgelegt und
+   würden auf schmaleren Viewports sonst überlappen bzw. abgeschnitten wirken. */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 4.5rem;
+    height: auto;
+  }
+
+  h2 {
+    font-size: 3rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+}
+
 h3 {
   font-size: 1.1rem;
   font-weight: 600;

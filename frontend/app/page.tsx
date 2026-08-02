@@ -8,14 +8,16 @@ import HomeHeaderImage from "@/public/images/HomeHeaderImage.png";
 import SectionText from "@/components/SectionText";
 import LeftServices from "@/components/ui/LeftComponents/LeftServices";
 import SectionSlider from "@/components/SectionSlider";
-import { ImmoScoutData } from "@/data/content/immoscout-data";
+import { immoscoutService } from "@/services/immoscout.service";
 import { References } from "@/data/content/references";
 import SectionNumbers from "@/components/SectionNumbers";
 import Teamimage from "@/public/teampics/ISM Immobilien Service Müller-team.jpg"
 import SectionFormLinks from "@/components/SectionFormLinks";
 
 
-export default function Home() {
+export default async function Home() {
+  const properties = await immoscoutService.getProperties();
+
   return (
     <main className="main">
 
@@ -36,7 +38,7 @@ export default function Home() {
       <SectionSlider
         title="Aktuelle Immobilien"
         cardType="immobilie"
-        data={ImmoScoutData["realestates.realEstates"].realEstateList.realEstateElement}
+        data={properties}
       />
 
       <SectionNumbers />

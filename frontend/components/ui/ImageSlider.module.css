@@ -70,11 +70,11 @@
 
 .arrow.arrowStacked.arrowLeft {
     left: auto;
-    right: 56px;
+    right: 96px;
 }
 
 .arrow.arrowStacked.arrowRight {
-    right: 16px;
+    right: 56px;
 }
 
 .arrow.arrowStacked:hover {

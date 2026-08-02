@@ -25,3 +25,29 @@
 .icon {
     color: var(--color-primary-red);
 }
+
+@media (max-width: 1024px) {
+    .sectionGridOfThree {
+        padding: 6rem 3rem;
+        gap: 3rem;
+    }
+
+    .grid {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .sectionGridOfThree {
+        padding: 4rem 1.5rem;
+    }
+
+    .grid {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .item {
+        width: 100%;
+    }
+}

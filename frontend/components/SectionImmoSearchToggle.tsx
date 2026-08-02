@@ -12,7 +12,7 @@ import SectionImmoSearch from './SectionImmoSearchMap'
 import SectionImmoSearch2 from './SectionImmoSearchRaster'
 
 
-export default function SectionImmoSearchToggle({ immotype }: SectionImmoSearchToggleProps) {
+export default function SectionImmoSearchToggle({ immotype, immobilien }: SectionImmoSearchToggleProps) {
     const [view, setView] = useState<'grid' | 'map'>('grid')
 
     const viewToggle = (
@@ -39,8 +39,8 @@ export default function SectionImmoSearchToggle({ immotype }: SectionImmoSearchT
     )
 
     return view === 'grid' ? (
-        <SectionImmoSearch2 immotype={immotype} viewToggle={viewToggle} />
+        <SectionImmoSearch2 immotype={immotype} immobilien={immobilien} viewToggle={viewToggle} />
     ) : (
-        <SectionImmoSearch immotype={immotype} viewToggle={viewToggle} />
+        <SectionImmoSearch immotype={immotype} immobilien={immobilien} viewToggle={viewToggle} />
     )
 }

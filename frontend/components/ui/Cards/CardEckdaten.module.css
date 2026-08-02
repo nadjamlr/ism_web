@@ -22,3 +22,10 @@
     max-width: 60px;
     max-height: 60px;
 }
+
+@media (max-width: 640px) {
+    .cardEckdaten {
+        padding: 1rem;
+        aspect-ratio: auto;
+    }
+}

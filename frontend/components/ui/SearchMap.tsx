@@ -27,8 +27,10 @@ export default function SearchMap({ immobilien, onMarkerClick, onBoundsChange }:
         return <div className={styles.mapPlaceholder}>Karte wird geladen...</div>
     }
 
-    const center: [number, number] = immobilien.length > 0 && immobilien[0].address.geoCoordinates.latitude && immobilien[0].address.geoCoordinates.longitude
-        ? [immobilien[0].address.geoCoordinates.latitude, immobilien[0].address.geoCoordinates.longitude]
+    const firstCoordinates = immobilien.find((immo) => immo.address.geoCoordinates?.latitude && immo.address.geoCoordinates?.longitude)?.address.geoCoordinates
+
+    const center: [number, number] = firstCoordinates
+        ? [firstCoordinates.latitude, firstCoordinates.longitude]
         : [48.1351, 11.5820]
 
     return (

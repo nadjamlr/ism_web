@@ -20,6 +20,14 @@
     align-items: end;
     border-radius: 40px;
     overflow: hidden;
+    position: relative;
+}
+
+.backButtonOverlay {
+    position: absolute;
+    top: 1.5rem;
+    left: 6rem;
+    z-index: 3;
 }
 
 .textbox {
@@ -46,15 +54,24 @@
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
+    flex: 1;
 }
 
 .detailRow {
     display: flex;
     flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.detailRow h5 {
+    white-space: nowrap;
 }
 
 .detailHeading {
-    width: 40%;
+    min-width: 8rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .iconLinks {
@@ -95,18 +112,27 @@
 
 /* Responsive Styles */
 @media (max-width: 1024px) {
-    .header {
+    .headerExpose {
         flex-direction: column;
+        height: auto;
     }
 
     .textbox {
+        width: 100%;
+        margin-right: 0;
         padding-left: 4rem;
         padding-top: 4rem;
         padding-right: 4rem;
+        padding-bottom: 3rem;
     }
 
     .imageWrapper {
         width: 100%;
+        height: 50vh;
+    }
+
+    .backButtonOverlay {
+        left: 4rem;
     }
 }
 
@@ -116,6 +142,10 @@
         padding-top: 3rem;
         padding-right: 2rem;
     }
+
+    .backButtonOverlay {
+        left: 2rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -123,6 +153,10 @@
         padding-left: 1rem;
         padding-top: 2rem;
         padding-right: 1rem;
+    }
+
+    .backButtonOverlay {
+        left: 1rem;
     }
 }
 

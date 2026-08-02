@@ -6,7 +6,7 @@ import OAuth from 'oauth-1.0a';
 import crypto from 'crypto';
 
 
-const oauth = new OAuth({  
+export const oauth = new OAuth({
   consumer: {
     key: process.env.IMMOSCOUT_CONSUMER_KEY!,
     secret: process.env.IMMOSCOUT_CONSUMER_SECRET!,

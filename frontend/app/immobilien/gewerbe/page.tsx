@@ -7,20 +7,24 @@ import SectionHeader from "@/components/SectionHeader";
 import HeaderImage from "@/public/images/HomeHeaderImage.png";
 import SectionText from "@/components/SectionText";
 import SectionImmoSearchToggle from "@/components/SectionImmoSearchToggle";
+import { immoscoutService } from "@/services/immoscout.service";
 
 
-export default function ImmobilienGewerbePage() {
+export default async function ImmobilienGewerbePage() {
+  const immobilien = await immoscoutService.getProperties();
+
   return (
     <main className="main">
 
-      <SectionHeader 
+      <SectionHeader
         line1="GEWERBE"
-        line2="Immobilien" 
+        line2="Immobilien"
         img={HeaderImage}
       />
 
       <SectionImmoSearchToggle
         immotype="gewerbe"
+        immobilien={immobilien}
       />
 
       <SectionText
