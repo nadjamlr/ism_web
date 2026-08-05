@@ -66,6 +66,10 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+    .sectionImmoSearch {
+        padding: 1.5rem 1rem;
+    }
+
     .immoSearchContent {
         flex-direction: column;
     }

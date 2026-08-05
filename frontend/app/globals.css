@@ -17,20 +17,18 @@
   /* Text Colors */
   --color-text-primary: var(--color-primary-black);
   --color-text-secondary: var(--color-secondary-150);
+
+  /* Die Website hat kein Dark-Theme - Hintergrund bleibt immer weiß,
+     unabhängig vom System-Farbschema des Geräts (siehe body unten). */
+  --background: var(--color-primary-white);
+  --foreground: var(--color-primary-black);
 }
 
 @theme inline {
-  --color-background: var(--color-primary-black);
-  --color-foreground: var(--color-primary-white);
+  --color-background: var(--color-primary-white);
+  --color-foreground: var(--color-primary-black);
   --font-inter: var(--font-inter);
   --font-redhat: var(--font-redhat);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 html, body {

@@ -41,6 +41,10 @@
 }
 
 @media (max-width: 900px) {
+    .sectionImmoSearch {
+        padding: 1.5rem 1rem;
+    }
+
     .immobilienGrid {
         grid-template-columns: 1fr;
     }

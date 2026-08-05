@@ -10,6 +10,13 @@
     margin-top: 6rem;
 }
 
+@media (max-width: 768px) {
+    .footer {
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+    }
+}
+
 .top {
     display: flex;
     flex-direction: row;

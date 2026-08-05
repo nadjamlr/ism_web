@@ -141,6 +141,22 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         return card?.offsetLeft ?? 0
     }
 
+    // Bei einer Karte pro Ansicht (Mobile) auf die Karte zentrieren, statt sie
+    // links bündig an den Container-Rand zu scrollen - sonst "verschluckt" der
+    // Scroll das linke Padding und die Karte klebt links, während rechts der
+    // volle Abstand zur nächsten Karte sichtbar bleibt.
+    const getScrollTarget = (index: number): number => {
+        const slider = sliderRef.current
+        const card = slider?.children[index] as HTMLElement | undefined
+        if (!slider || !card) return 0
+
+        if (cardsPerView === 1) {
+            return card.offsetLeft - (slider.clientWidth - card.offsetWidth) / 2
+        }
+
+        return card.offsetLeft
+    }
+
     const getNearestCardIndex = (scrollPosition: number): number => {
         const slider = sliderRef.current
         if (!slider) return 0
@@ -148,7 +164,7 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         let closestIndex = 0
         let closestDistance = Infinity
         for (let i = 0; i < slider.children.length; i++) {
-            const distance = Math.abs(getCardOffset(i) - scrollPosition)
+            const distance = Math.abs(getScrollTarget(i) - scrollPosition)
             if (distance < closestDistance) {
                 closestDistance = distance
                 closestIndex = i
@@ -250,13 +266,13 @@ export default function SectionSlider({ cardType, data, title }: SectionSliderPr
         // der Karten (cardExpanded) bereits im Layout angekommen ist.
         const frame = requestAnimationFrame(() => {
             sliderRef.current?.scrollTo({
-                left: getCardOffset(currentIndex),
+                left: getScrollTarget(currentIndex),
                 behavior: 'smooth'
             })
         })
 
         return () => cancelAnimationFrame(frame)
-    }, [currentIndex])
+    }, [currentIndex, cardsPerView])
 
     return (
         <section className={styles.sectionFrame} ref={sectionRef}>
